@@ -1480,7 +1480,7 @@
       <div class="grid-2" style="margin-top: 16px;">
         <div>
           <label class="field-label" for="reg-name">Прізвище та ім'я учня</label>
-          <input type="text" id="reg-name" placeholder="Наприклад: Коваленко Софія" autocomplete="name">
+          <input type="text" id="reg-name" name="student_fio_field" placeholder="Наприклад: Коваленко Софія" autocomplete="off" autocorrect="off" spellcheck="false">
         </div>
         <div>
           <label class="field-label" for="reg-class">Клас</label>
@@ -4227,18 +4227,7 @@
       document.getElementById('teacher-search').addEventListener('input', renderTeacherTable);
       document.getElementById('btn-teacher-refresh').addEventListener('click', loadTeacherSubmissions);
 
-      function openTeacherDetail(subId) {
-        const sub = teacherSubmissions.find((s) => s.id === subId);
-        if (!sub) return;
-        selectedSubmissionId = subId;
-
-        document.getElementById('teacher-list-card').classList.add('hidden');
-        document.getElementById('teacher-detail-card').classList.remove('hidden');
-
-        document.getElementById('td-student-title').textContent = sub.studentName + ' (' + sub.studentClass + ')';
-        document.getElementById('td-student-subtitle').textContent =
-          'Варіант: ' + sub.variant + ' · Код перевірки: ' + sub.verifyCode;
-
+      function renderTeacherDetailMeta(sub) {
         const metaItems = [
           { label: 'Витрачений час', value: formatTime(sub.elapsedSeconds || 0) + ' з 45:00' },
           { label: 'Перемикань вкладок / вставок', value: (sub.tabSwitches || 0) + ' / ' + (sub.pasteEvents || 0) },
@@ -4251,6 +4240,21 @@
             '<div style="font-weight:700; margin-top:2px;">' + escapeHtml(m.value) + '</div>' +
           '</div>'
         )).join('');
+      }
+
+      function openTeacherDetail(subId) {
+        const sub = teacherSubmissions.find((s) => s.id === subId);
+        if (!sub) return;
+        selectedSubmissionId = subId;
+
+        document.getElementById('teacher-list-card').classList.add('hidden');
+        document.getElementById('teacher-detail-card').classList.remove('hidden');
+
+        document.getElementById('td-student-title').textContent = sub.studentName + ' (' + sub.studentClass + ')';
+        document.getElementById('td-student-subtitle').textContent =
+          'Варіант: ' + sub.variant + ' · Код перевірки: ' + sub.verifyCode;
+
+        renderTeacherDetailMeta(sub);
 
         const ans = sub.answers || {};
         const openItems = [
@@ -4344,6 +4348,7 @@
         sub.status = 'Перевірено';
 
         upsertLocalSubmission(sub);
+        renderTeacherDetailMeta(sub);
         renderTeacherTable();
 
         if (APP_CONFIG.APPS_SCRIPT_URL) {
