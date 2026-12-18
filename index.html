@@ -1,0 +1,4448 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Підсумкова робота — Алгоритми та програми (7 клас НУШ)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --card-subtle: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --blue: #2563eb;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --radius-card: 12px;
+      --radius-ctrl: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Anti-cheat: disable text selection on prompts/tasks, allow inside inputs and teacher/report areas */
+    .no-select {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    input, textarea, select, .allow-select, .allow-select * {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 24px;
+        margin-bottom: 16px;
+      }
+      .container {
+        padding: 20px 24px 48px;
+      }
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 10px;
+      line-height: 1.3;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.18rem; }
+    h3 { font-size: 1.03rem; }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .badge-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .badge-neutral {
+      background: var(--card-subtle);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    /* Form Controls (mobile-friendly >= 44px & 16px font) */
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      color: var(--text);
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-ctrl);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="password"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    textarea.code-editor {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      line-height: 1.55;
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #334155;
+      min-height: 185px;
+      tab-size: 4;
+    }
+
+    textarea.code-editor:focus {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-ctrl);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--card-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #991b1b;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 5px 11px;
+      font-size: 0.85rem;
+    }
+
+    .btn-icon {
+      min-height: 36px;
+      min-width: 36px;
+      padding: 4px 8px;
+      font-size: 0.92rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Registration Screen */
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hero-header {
+      border-left: 4px solid var(--primary);
+      padding-left: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .bjd-box {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-ctrl);
+      padding: 16px;
+      margin: 18px 0;
+    }
+
+    .bjd-box h3 {
+      color: #92400e;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .bjd-list {
+      margin: 0;
+      padding-left: 20px;
+      color: #78350f;
+      font-size: 0.94rem;
+    }
+
+    .bjd-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Checkbox & Radio Cards */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary-border);
+      background: var(--card-subtle);
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-text {
+      flex: 1;
+      font-size: 0.96rem;
+    }
+
+    /* Sticky Workspace Topbar (compact on mobile) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .student-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .student-pill-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .student-pill-meta {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .timer-pill {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 5px 10px;
+      border-radius: var(--radius-ctrl);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .timer-pill.warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .timer-pill.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--primary));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 84px;
+      text-align: right;
+    }
+
+    /* 4-Tab Bar */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 4px;
+      background: var(--card-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .tab-sub {
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    @media (min-width: 640px) {
+      .topbar-inner {
+        padding: 10px 16px;
+        gap: 9px;
+      }
+      .student-pill-name { font-size: 0.96rem; }
+      .student-pill-meta { font-size: 0.8rem; }
+      .timer-pill { font-size: 0.96rem; padding: 6px 12px; min-width: 80px; }
+      .tab-btn { min-height: 44px; font-size: 0.86rem; padding: 6px 4px; }
+      .tab-sub { font-size: 0.72rem; }
+      .progress-track { height: 8px; }
+      .progress-label { font-size: 0.82rem; min-width: 96px; }
+    }
+
+    /* Code Block & Syntax Highlight */
+    pre.code-block {
+      margin: 10px 0 14px;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--radius-ctrl);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.55;
+      border: 1px solid #1e293b;
+    }
+
+    code.inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .py-kw { color: #93c5fd; font-weight: 600; }
+    .py-bi { color: #c4b5fd; }
+    .py-str { color: #86efac; }
+    .py-num { color: #fcd34d; }
+    .py-com { color: #94a3b8; font-style: italic; }
+
+    /* Function Machine (ГР 1.3) */
+    .calc-machines {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .calc-machines {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .calc-machine {
+      background: var(--card-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .calc-flow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+
+    .calc-chip {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      font-weight: 700;
+    }
+
+    .calc-chip.fn {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .calc-arrow {
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .calc-out-input {
+      width: 92px !important;
+      min-height: 38px !important;
+      padding: 6px 10px !important;
+      font-family: var(--font-mono) !important;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Wordwall Tap-to-Match Board */
+    .match-board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tap-match-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .tap-match-grid {
+        grid-template-columns: 1fr 1.25fr;
+        gap: 16px;
+      }
+    }
+
+    .tap-match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tap-match-col-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 2px;
+    }
+
+    .match-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .match-card:hover {
+      border-color: var(--primary-border);
+      background: var(--card-subtle);
+    }
+
+    .match-card.active-pick {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    }
+
+    .pair-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .match-card.pair-0 { background: #eff6ff; border-color: #3b82f6; }
+    .match-card.pair-0 .pair-badge { background: #2563eb; }
+
+    .match-card.pair-1 { background: #f0fdf4; border-color: #22c55e; }
+    .match-card.pair-1 .pair-badge { background: #16a34a; }
+
+    .match-card.pair-2 { background: #fffbeb; border-color: #f59e0b; }
+    .match-card.pair-2 .pair-badge { background: #d97706; }
+
+    .match-card.pair-3 { background: #faf5ff; border-color: #a855f7; }
+    .match-card.pair-3 .pair-badge { background: #9333ea; }
+
+    /* Wordwall Algorithm Tile Builder */
+    .algo-builder {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .algo-builder {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .algo-pool, .algo-target {
+      background: var(--card-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      padding: 12px;
+    }
+
+    .algo-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-ctrl);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .algo-tile:last-child {
+      margin-bottom: 0;
+    }
+
+    .algo-tile:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .algo-tile:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .algo-ordered-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-ctrl);
+    }
+
+    .algo-ordered-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .algo-step-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .algo-step-controls {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Mini Python Runner & Tkinter Window Simulator */
+    .sim-console {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-ctrl);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      border: 1px solid #1e293b;
+    }
+
+    .sim-err-line {
+      color: #fca5a5;
+      margin-bottom: 4px;
+    }
+
+    .sim-tk-wrap {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-ctrl);
+    }
+
+    .sim-tk-window {
+      max-width: 300px;
+      margin: 10px auto 0;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sim-tk-titlebar {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .sim-tk-body {
+      height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .sim-tk-dialog {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow-md);
+      font-size: 0.8rem;
+      color: #0f172a;
+    }
+
+    /* Interactive Mini-Monitor for root.geometry() */
+    .geo-lab {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    @media (min-width: 680px) {
+      .geo-lab {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .geo-monitor-frame {
+      background: var(--card-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .geo-screen {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1000 / 600;
+      background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+      border: 2px solid #475569;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .geo-win-box {
+      position: absolute;
+      background: #ffffff;
+      border: 1.5px solid var(--primary);
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    .geo-win-bar {
+      height: 11px;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .geo-win-label {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 2px;
+      text-align: center;
+    }
+
+    /* Scenario Simulators (ГР 4) */
+    .chat-sim {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      padding: 12px;
+      margin: 10px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-bubble {
+      max-width: 92%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .chat-author {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 3px;
+    }
+
+    .file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .calc-sim-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .dialog-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .dialog-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    /* Section Header inside Tab */
+    .gr-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #eef2ff 0%, #eff6ff 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-card);
+      margin-bottom: 16px;
+    }
+
+    .task-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .question-box {
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .question-box:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .question-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* Track & Difficulty Selector */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      background: var(--card-subtle);
+      padding: 6px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .segmented {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .level-card {
+      padding: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .level-card:hover {
+      border-color: var(--primary-border);
+    }
+
+    .level-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Interactive 10x10 Canvas Coordinate Grid + Live Preview */
+    .canvas-lab {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .canvas-lab {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+
+    .grid-board-wrap {
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+
+    .coord-board {
+      display: inline-grid;
+      grid-template-columns: 32px repeat(10, 28px);
+      gap: 2px;
+      user-select: none;
+    }
+
+    @media (min-width: 540px) {
+      .coord-board {
+        grid-template-columns: 36px repeat(10, 32px);
+      }
+    }
+
+    .coord-axis {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-soft);
+      height: 22px;
+    }
+
+    .coord-cell {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #ffffff;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .coord-cell:hover {
+      border-color: var(--primary);
+      background: #e0e7ff;
+    }
+
+    .coord-cell.active {
+      background: var(--primary);
+      border-color: var(--primary-hover);
+    }
+
+    .coord-readout {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .preview-box {
+      background: var(--card-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    canvas#live-canvas {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      width: 200px;
+      height: 200px;
+      display: block;
+    }
+
+    /* Warning Banner */
+    .alert-banner {
+      padding: 12px 16px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--warning-border);
+      background: var(--warning-bg);
+      color: #92400e;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tab-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* Tables & Review Cards */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    table.report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    table.report-table th,
+    table.report-table td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.report-table th {
+      background: var(--card-subtle);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .answer-review-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--card-subtle);
+      break-inside: avoid;
+    }
+
+    .answer-review-pre {
+      margin: 8px 0 0;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .answer-review-pre.mono {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+
+    /* Teacher Dashboard */
+    .teacher-toolbar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .teacher-toolbar {
+        grid-template-columns: 160px 1fr auto auto;
+      }
+    }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 640px) {
+      .grade-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grade-box {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      padding: 12px;
+      background: var(--card-subtle);
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 110;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11.5pt;
+      }
+
+      .no-print,
+      .topbar,
+      .modal-backdrop,
+      .toast,
+      .btn,
+      #teacher-toolbar-card,
+      #teacher-list-card {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        break-inside: avoid;
+      }
+
+      .answer-review-item,
+      .grade-box,
+      table.report-table tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: REGISTRATION & BJD -->
+  <div id="screen-start" class="container">
+    <div class="card no-select">
+      <div class="hero-top">
+        <div class="hero-header">
+          <span class="badge badge-primary">7 клас НУШ · Інформатика · Дистанційно / Очно</span>
+          <h1 style="margin-top: 8px;">Підсумкова робота з розділу «Алгоритми та програми»</h1>
+          <p class="muted">Python, IDLE, модуль <code class="inline-code">tkinter</code> · Тривалість: 45 хвилин · 4 групи результатів (ГР 1–ГР 4, по 12 балів)</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-teacher-login-start">Вхід для вчителя</button>
+      </div>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <div>
+          <label class="field-label" for="reg-name">Прізвище та ім'я учня</label>
+          <input type="text" id="reg-name" placeholder="Наприклад: Коваленко Софія" autocomplete="name">
+        </div>
+        <div>
+          <label class="field-label" for="reg-class">Клас</label>
+          <select id="reg-class">
+            <option value="">Оберіть клас</option>
+            <option value="7-А">7-А</option>
+            <option value="7-Б">7-Б</option>
+            <option value="7-В">7-В</option>
+            <option value="7-Г">7-Г</option>
+            <option value="Інший">Інший (вказати вручну)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="reg-custom-class-wrap" class="hidden" style="margin-top: 12px;">
+        <label class="field-label" for="reg-custom-class">Вкажіть ваш клас</label>
+        <input type="text" id="reg-custom-class" placeholder="Наприклад: 7-Д">
+      </div>
+
+      <div id="reg-access-wrap" class="hidden" style="margin-top: 12px;">
+        <label class="field-label" for="reg-access-code">Код доступу до роботи (повідомляє вчитель на уроці)</label>
+        <input type="text" id="reg-access-code" inputmode="numeric" autocomplete="off" placeholder="Введіть 4-значний код доступу">
+      </div>
+
+      <div class="bjd-box">
+        <h3>Інструктаж з безпеки життєдіяльності (БЖД)</h3>
+        <ul class="bjd-list">
+          <li><strong>Відстань до екрана:</strong> тримайте екран комп'ютера на відстані 50–70 см від очей (смартфон — не ближче 30–35 см).</li>
+          <li><strong>Постава:</strong> сидіть рівно, спирайтеся на спинку стільця, не нахиляйте голову низько над пристроєм.</li>
+          <li><strong>Електробезпека:</strong> не торкайтеся дротів живлення, розеток, роз'ємів та задньої панелі монітора чи системного блока.</li>
+          <li><strong>Повітряна тривога:</strong> у разі сигналу «Повітряна тривога» негайно перейдіть в укриття (прогрес автоматично зберігається у браузері).</li>
+        </ul>
+      </div>
+
+      <label class="option-item" id="bjd-check-label" for="reg-bjd">
+        <input type="checkbox" id="reg-bjd">
+        <span class="option-text"><strong>З правилами БЖД ознайомлений(а)</strong> і зобов'язуюсь виконувати роботу самостійно.</span>
+      </label>
+
+      <div style="margin-top: 18px;">
+        <button type="button" id="btn-start" class="btn btn-primary btn-block" disabled>Розпочати роботу</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: ACTIVE ASSESSMENT WORKSPACE -->
+  <div id="screen-test" class="hidden">
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="topbar-row">
+          <div class="student-pill">
+            <span class="student-pill-name" id="top-student-name">—</span>
+            <span class="student-pill-meta" id="top-student-meta">Клас — · Виходів: 0</span>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-secondary btn-icon" id="btn-sound-toggle" title="Увімкнути або вимкнути звуки інтерфейсу" aria-label="Перемкнути звук">🔊</button>
+            <div class="timer-pill" id="timer-display" aria-live="polite">45:00</div>
+            <button type="button" class="btn btn-danger btn-sm" id="btn-finish-top">Завершити</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-track" aria-label="Загальний прогрес виконання">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-label" id="progress-label">Виконано: 0%</div>
+        </div>
+
+        <nav class="tabs-bar" aria-label="Групи результатів">
+          <button type="button" class="tab-btn active" data-tab="gr1">
+            <span>ГР 1</span>
+            <span class="tab-sub" id="tab-sub-gr1">0/11 полів</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="gr2">
+            <span>ГР 2</span>
+            <span class="tab-sub" id="tab-sub-gr2">0/1 завд.</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="gr3">
+            <span>ГР 3</span>
+            <span class="tab-sub" id="tab-sub-gr3">0/11 полів</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="gr4">
+            <span>ГР 4</span>
+            <span class="tab-sub" id="tab-sub-gr4">0/6 полів</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="tab-switch-warning" class="alert-banner hidden no-print">
+        <span id="tab-switch-warning-text">Зафіксовано перемикання вкладки або згортання вікна. Будь ласка, виконуйте роботу самостійно.</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-dismiss-warn">Зрозуміло</button>
+      </div>
+
+      <!-- TAB ГР 1 -->
+      <section id="panel-gr1" class="tab-panel">
+        <div class="gr-banner no-select">
+          <div>
+            <h2>ГР 1. Працює з інформацією, даними, моделями</h2>
+            <p class="muted">Теоретичні основи Python, типи даних, розгалуження, функції та координати Canvas</p>
+          </div>
+          <span class="badge badge-primary">Макс. 12 балів</span>
+        </div>
+
+        <!-- ГР 1.1 Тест -->
+        <div class="card no-select">
+          <div class="task-head">
+            <h3>1. Тестові запитання (4 бали)</h3>
+            <span class="badge badge-neutral">Автоперевірка · по 1 балу</span>
+          </div>
+          <div id="gr1-mcq-container"></div>
+        </div>
+
+        <!-- ГР 1.2 Знайди пару -->
+        <div class="card no-select">
+          <div class="task-head">
+            <h3>2. Інтерактив «Знайди пару» (4 бали)</h3>
+            <span class="badge badge-neutral">Автоперевірка · по 1 балу</span>
+          </div>
+          <div class="match-board-head">
+            <p class="muted" style="margin:0;">Натисніть на конструкцію зліва, а потім на її призначення справа. Повторний клік по парі роз'єднує її.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-gr1-match">Скинути пари</button>
+          </div>
+          <div id="gr1-match-container"></div>
+        </div>
+
+        <!-- ГР 1.3 Трасування -->
+        <div class="card no-select">
+          <div class="task-head">
+            <h3>3. Трасування коду — «Функціональний автомат» (4 бали)</h3>
+            <span class="badge badge-neutral">2 авто + 2 перевірка вчителем</span>
+          </div>
+          <p>Уважно проаналізуйте функцію Python та обчисліть результат на виході:</p>
+          <pre class="code-block"><code id="gr1-trace-code"></code></pre>
+
+          <div class="calc-machines">
+            <div class="calc-machine">
+              <label class="field-label" for="gr1-trace-15" id="lbl-trace-1" style="margin-bottom:0;"></label>
+              <div class="calc-flow">
+                <span class="calc-chip" id="chip-arg-1">x = 15</span>
+                <span class="calc-arrow">→</span>
+                <span class="calc-chip fn">⚙ calc(x)</span>
+                <span class="calc-arrow">→</span>
+                <input type="number" id="gr1-trace-15" class="calc-out-input" placeholder="?">
+              </div>
+            </div>
+            <div class="calc-machine">
+              <label class="field-label" for="gr1-trace-4" id="lbl-trace-2" style="margin-bottom:0;"></label>
+              <div class="calc-flow">
+                <span class="calc-chip" id="chip-arg-2">x = 4</span>
+                <span class="calc-arrow">→</span>
+                <span class="calc-chip fn">⚙ calc(x)</span>
+                <span class="calc-arrow">→</span>
+                <input type="number" id="gr1-trace-4" class="calc-out-input" placeholder="?">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="gr1-trace-open">Що зміниться в роботі програми, якщо у функції замінити <code class="inline-code">return</code> на <code class="inline-code">print</code>? (2 бали)</label>
+            <textarea id="gr1-trace-open" placeholder="Напишіть вашу відповідь..."></textarea>
+          </div>
+        </div>
+
+        <div class="tab-footer no-print">
+          <span></span>
+          <button type="button" class="btn btn-primary" data-goto="gr2">Перейти до ГР 2</button>
+        </div>
+      </section>
+
+      <!-- TAB ГР 2 -->
+      <section id="panel-gr2" class="tab-panel hidden">
+        <div class="gr-banner no-select">
+          <div>
+            <h2>ГР 2. Створює інформаційні продукти</h2>
+            <p class="muted">Оберіть зручний для ваших умов формат практичного завдання (Трек А або Трек Б)</p>
+          </div>
+          <span class="badge badge-primary">Макс. 12 балів</span>
+        </div>
+
+        <div class="card no-select">
+          <div class="segmented" role="tablist" aria-label="Вибір треку виконання">
+            <button type="button" class="seg-btn active" id="btn-track-a" data-track="A">Трек А: Працюю за ПК (IDLE / Thonny / Trinket)</button>
+            <button type="button" class="seg-btn" id="btn-track-b" data-track="B">Трек Б: Працюю зі смартфона / без ПК</button>
+          </div>
+
+          <!-- TRACK A -->
+          <div id="track-a-panel">
+            <p class="muted" style="margin-bottom: 12px;">Оберіть один рівень складності, створіть програму у середовищі розробки та вставте готовий код нижче.</p>
+            <div class="grid-3" id="track-a-levels" style="margin-bottom: 16px;">
+              <div class="level-card selected" data-level="medium">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong>Середній рівень</strong>
+                  <span class="badge badge-neutral">до 6 б.</span>
+                </div>
+                <p class="muted" style="font-size:0.88rem;">Вікно <code class="inline-code">400x300</code>, зміна кольору фону та заголовка вікна при натисканні лівої кнопки миші <code class="inline-code">&lt;1&gt;</code>.</p>
+              </div>
+              <div class="level-card" data-level="sufficient">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong>Достатній рівень</strong>
+                  <span class="badge badge-primary">до 9 б.</span>
+                </div>
+                <p class="muted" style="font-size:0.88rem;">Полотно <code class="inline-code">Canvas 400x400</code>, малюнок будиночка або сніговика з 3+ фігур із параметрами <code class="inline-code">fill</code> та <code class="inline-code">outline</code>.</p>
+              </div>
+              <div class="level-card" data-level="high">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong>Високий рівень</strong>
+                  <span class="badge badge-success">до 12 б.</span>
+                </div>
+                <p class="muted" style="font-size:0.88rem;">Вікно <code class="inline-code">450x350</code>, малювання емблеми через процедуру <code class="inline-code">def</code>, подія <code class="inline-code">&lt;1&gt;</code> із <code class="inline-code">showinfo</code> та <code class="inline-code">&lt;KeyPress&gt;</code> із <code class="inline-code">showwarning</code>.</p>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 16px;">
+              <label class="field-label" for="gr2-track-a-code">Ваш готовий код Python</label>
+              <textarea id="gr2-track-a-code" class="code-editor" spellcheck="false" placeholder="Вставте або напишіть ваш код Python тут..."></textarea>
+            </div>
+
+            <div>
+              <p class="field-label">Інтерактивний чеклист самоперевірки</p>
+              <div id="track-a-checklist" class="option-list"></div>
+            </div>
+          </div>
+
+          <!-- TRACK B -->
+          <div id="track-b-panel" class="hidden">
+            <div style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border);">
+              <div class="task-head">
+                <h3>Завдання 1. Пошук і виправлення 3 помилок у коді (6 балів)</h3>
+                <span class="badge badge-neutral">Автоперевірка · по 2 бали</span>
+              </div>
+              <p class="muted" style="margin-bottom: 10px;">У програмі нижче допущено 3 помилки, через які код не працює. Запустіть код у міні-симуляторі, прочитайте повідомлення про помилку та виправте всі 3 проблеми.</p>
+              <textarea id="gr2-track-b-fix" class="code-editor" spellcheck="false"></textarea>
+              <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-check-track-b">▶ Запустити код</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-track-b">Скинути код</button>
+                <span id="track-b-fix-badge" class="badge badge-neutral hidden">Виправлено: 0 / 3</span>
+              </div>
+              <div id="track-b-sim-output"></div>
+            </div>
+
+            <div>
+              <div class="task-head">
+                <h3>Завдання 2. Живий симулятор Canvas і команди малювання (6 балів)</h3>
+                <span class="badge badge-neutral">Перевірка вчителем</span>
+              </div>
+              <p class="muted">Клікайте по клітинках сітки (крок 20 px, область 200×200 px), щоб дізнатися координати, а потім запишіть 3 команди (<code class="inline-code">create_rectangle</code>, <code class="inline-code">create_polygon</code>, <code class="inline-code">create_oval</code>) для малювання ялинки або ракети — симулятор одразу покаже ваш малюнок праворуч.</p>
+
+              <div class="canvas-lab">
+                <div>
+                  <div class="grid-board-wrap">
+                    <div class="coord-board" id="coord-board" aria-label="Сітка координат Canvas 200 на 200 пікселів"></div>
+                  </div>
+                  <div class="coord-readout">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <span id="coord-last-text">Оберіть клітинку, щоб побачити (x1, y1, x2, y2)</span>
+                      <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-grid">Очистити сітку</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="preview-box">
+                  <div style="display:flex; width:100%; justify-content:space-between; align-items:center;">
+                    <strong style="font-size:0.9rem;">Живий перегляд Canvas</strong>
+                    <span class="badge badge-primary" id="canvas-cmd-count">Команд: 0</span>
+                  </div>
+                  <canvas id="live-canvas" width="200" height="200"></canvas>
+                  <span class="muted" style="font-size:0.78rem; text-align:center;">Підтримує <code class="inline-code">fill='...'</code> та <code class="inline-code">outline='...'</code></span>
+                </div>
+              </div>
+
+              <div style="margin-top: 14px;">
+                <label class="field-label" for="gr2-track-b-draw">Ваші 3 команди малювання на полотні <code class="inline-code">c</code></label>
+                <textarea id="gr2-track-b-draw" class="code-editor" style="min-height: 135px;" spellcheck="false" placeholder="# Введіть 3 команди малювання на полотні c (create_rectangle, create_polygon, create_oval)..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-footer no-print">
+          <button type="button" class="btn btn-secondary" data-goto="gr1">Назад до ГР 1</button>
+          <button type="button" class="btn btn-primary" data-goto="gr3">Перейти до ГР 3</button>
+        </div>
+      </section>
+
+      <!-- TAB ГР 3 -->
+      <section id="panel-gr3" class="tab-panel hidden">
+        <div class="gr-banner no-select">
+          <div>
+            <h2>ГР 3. Працює в цифровому середовищі</h2>
+            <p class="muted">Події tkinter, робота з файлами в IDLE та керування параметрами вікна</p>
+          </div>
+          <span class="badge badge-primary">Макс. 12 балів</span>
+        </div>
+
+        <!-- ГР 3.1 Події -->
+        <div class="card no-select">
+          <div class="task-head">
+            <h3>1. Інтерактив «Знайди пару» для подій <code class="inline-code">tkinter</code> (4 бали)</h3>
+            <span class="badge badge-neutral">Автоперевірка · по 1 балу</span>
+          </div>
+          <div class="match-board-head">
+            <p class="muted" style="margin:0;">Зіставте подію зліва з дією користувача або вікна справа.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-gr3-events">Скинути пари</button>
+          </div>
+          <div id="gr3-events-container"></div>
+        </div>
+
+        <!-- ГР 3.2 Кейс IDLE Shell -->
+        <div class="card no-select">
+          <div class="task-head">
+            <h3>2. Кейс «IDLE Shell» — збери алгоритм (4 бали)</h3>
+            <span class="badge badge-neutral">2 авто + 2 перевірка вчителем</span>
+          </div>
+          <p>Учень ввів програму з 10 рядків у вікні IDLE, де на початку рядка стоять символи <code class="inline-code">&gt;&gt;&gt;</code>, і натиснув Enter після першого рядка — код почав виконуватися одразу, і зберегти цілісний скрипт не вдалося.</p>
+          <p class="field-label" style="margin-top: 12px;">Зберіть 3 правильні кроки у чіткому порядку виконання (натискайте на плитки зліва, зайві кроки не додавайте) (2 бали):</p>
+
+          <div class="algo-builder">
+            <div class="algo-pool">
+              <div class="tap-match-col-title">Доступні кроки (натисніть, щоб додати)</div>
+              <div id="gr3-algo-pool"></div>
+            </div>
+            <div class="algo-target">
+              <div class="tap-match-col-title">Ваш алгоритм (1 → 2 → 3)</div>
+              <div id="gr3-algo-ordered"></div>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="gr3-idle-open">Коротко поясніть, чому багаторядкову програму з вікнами незручно писати у вікні з <code class="inline-code">&gt;&gt;&gt;</code> (2 бали)</label>
+            <textarea id="gr3-idle-open" placeholder="Напишіть коротке пояснення..."></textarea>
+          </div>
+        </div>
+
+        <!-- ГР 3.3 Імпорт та геометрія -->
+        <div class="card no-select">
+          <div class="task-head">
+            <h3>3. Імпорт модулів та геометрія вікна (4 бали)</h3>
+            <span class="badge badge-neutral">Автоперевірка</span>
+          </div>
+
+          <p class="field-label">Оберіть 2 правильні рядки імпорту, щоб у програмі працювали і <code class="inline-code">Tk()</code>, і <code class="inline-code">showinfo()</code> (2 бали):</p>
+          <div id="gr3-imports-container" class="option-list" style="margin-bottom: 18px;"></div>
+
+          <p class="field-label" id="lbl-gr3-geo"></p>
+          <div class="geo-lab">
+            <div class="grid-2" style="gap: 10px;">
+              <div>
+                <label class="field-label" for="gr3-geo-w" style="font-size:0.86rem;">Ширина вікна</label>
+                <input type="number" id="gr3-geo-w" placeholder="px">
+              </div>
+              <div>
+                <label class="field-label" for="gr3-geo-h" style="font-size:0.86rem;">Висота вікна</label>
+                <input type="number" id="gr3-geo-h" placeholder="px">
+              </div>
+              <div>
+                <label class="field-label" for="gr3-geo-x" style="font-size:0.86rem;">Відступ зліва</label>
+                <input type="number" id="gr3-geo-x" placeholder="px">
+              </div>
+              <div>
+                <label class="field-label" for="gr3-geo-y" style="font-size:0.86rem;">Відступ зверху</label>
+                <input type="number" id="gr3-geo-y" placeholder="px">
+              </div>
+            </div>
+
+            <div class="geo-monitor-frame">
+              <strong style="font-size:0.84rem;">Макет екрана (1000×600)</strong>
+              <div class="geo-screen" id="geo-screen">
+                <div class="geo-win-box" id="geo-win-box" style="display:none;">
+                  <div class="geo-win-bar"></div>
+                  <div class="geo-win-label" id="geo-win-label">Tk</div>
+                </div>
+              </div>
+              <span class="muted" id="geo-preview-caption" style="font-size:0.78rem;">Введіть параметри, щоб побачити вікно на екрані</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-footer no-print">
+          <button type="button" class="btn btn-secondary" data-goto="gr2">Назад до ГР 2</button>
+          <button type="button" class="btn btn-primary" data-goto="gr4">Перейти до ГР 4</button>
+        </div>
+      </section>
+
+      <!-- TAB ГР 4 -->
+      <section id="panel-gr4" class="tab-panel hidden">
+        <div class="gr-banner no-select">
+          <div>
+            <h2>ГР 4. Безпечно та відповідально працює з ІТ</h2>
+            <p class="muted">Кібербезпека коду, стійкість програм до помилок та академічна доброчесність</p>
+          </div>
+          <span class="badge badge-primary">Макс. 12 балів</span>
+        </div>
+
+        <div id="gr4-cases-container"></div>
+
+        <div class="tab-footer no-print">
+          <button type="button" class="btn btn-secondary" data-goto="gr3">Назад до ГР 3</button>
+          <button type="button" class="btn btn-danger" id="btn-finish-bottom">Завершити роботу</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SCREEN 3: FINAL STUDENT CONFIRMATION (NO SCORES SHOWN) -->
+  <div id="screen-report" class="container hidden allow-select">
+    <div class="card">
+      <div class="hero-top">
+        <div class="hero-header">
+          <span class="badge badge-success">Роботу завершено</span>
+          <h1 style="margin-top: 8px;">Роботу здано!</h1>
+          <p class="muted">Дякуємо за виконання. Ваші відповіді зафіксовано. Очікуйте на перевірку та оцінку від вчителя.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm no-print" id="btn-teacher-login-report">Вхід для вчителя</button>
+      </div>
+
+      <div style="margin: 14px 0;">
+        <span id="submit-status-badge" class="badge badge-neutral">Статус передачі: підготовка...</span>
+      </div>
+
+      <div class="grid-2" id="report-meta-grid" style="margin-top: 14px;"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top: 18px;" class="no-print">
+        <button type="button" class="btn btn-primary hidden" id="btn-retry-submit">Надіслати повторно</button>
+        <button type="button" class="btn btn-secondary" id="btn-download-txt">Завантажити резервний файл (.txt)</button>
+        <button type="button" class="btn btn-secondary" id="btn-restart-app" style="margin-left:auto;">Почати нову спробу (PIN вчителя)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: TEACHER DASHBOARD -->
+  <div id="screen-teacher" class="container hidden allow-select">
+    <div class="card" id="teacher-toolbar-card">
+      <div class="hero-top">
+        <div class="hero-header">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge badge-primary">Кабінет вчителя</span>
+            <span class="badge badge-neutral" id="teacher-mode-badge">Режим: Локальний</span>
+          </div>
+          <h1 style="margin-top: 8px;">Перевірка робіт (7 клас НУШ)</h1>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-teacher-refresh">Оновити</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-teacher-csv">Експорт CSV</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-teacher-exit">Вийти</button>
+        </div>
+      </div>
+
+      <div class="teacher-toolbar">
+        <div>
+          <select id="teacher-filter-class" aria-label="Фільтр за класом">
+            <option value="">Усі класи</option>
+          </select>
+        </div>
+        <div>
+          <input type="text" id="teacher-search" placeholder="Пошук за прізвищем або ім'ям...">
+        </div>
+        <div style="display:flex; align-items:center;">
+          <span class="muted" id="teacher-count-label">Робіт: 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="teacher-list-card">
+      <h2>Здані роботи</h2>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Час здачі</th>
+              <th>Учень / Клас</th>
+              <th>Античит</th>
+              <th>ГР 1</th>
+              <th>ГР 2</th>
+              <th>ГР 3</th>
+              <th>ГР 4</th>
+              <th>Статус</th>
+              <th>Дія</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-list-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card hidden" id="teacher-detail-card">
+      <div class="hero-top">
+        <div>
+          <h2 id="td-student-title">Перевірка роботи</h2>
+          <p class="muted" id="td-student-subtitle"></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-td-back">Назад до списку</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-td-print">Друк звіту учня</button>
+        </div>
+      </div>
+
+      <div class="grid-2" id="td-meta-grid" style="margin-bottom: 16px;"></div>
+
+      <h3>Відкриті відповіді та код учня</h3>
+      <div id="td-answers-box"></div>
+
+      <h3 style="margin-top: 18px;">Виставлення ручних балів та підсумок НУШ</h3>
+      <div class="grade-grid" id="td-grade-grid"></div>
+
+      <div style="margin-top: 12px;">
+        <label class="field-label" for="td-comment">Коментар вчителя</label>
+        <textarea id="td-comment" placeholder="Зауваження або похвала для учня..."></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 16px;" class="no-print">
+        <button type="button" class="btn btn-primary" id="btn-save-grades">Зберегти оцінки</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRM MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <h3 id="modal-title">Підтвердження</h3>
+      <p id="modal-message" class="muted"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modal-cancel">Скасувати</button>
+        <button type="button" class="btn btn-primary" id="modal-confirm">Підтвердити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM PIN MODAL -->
+  <div id="pin-modal-backdrop" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-dialog">
+      <h3 id="pin-modal-title">Вхід за PIN-кодом вчителя</h3>
+      <p id="pin-modal-desc" class="muted">Введіть PIN-код вчителя для продовження.</p>
+      <div style="margin-top: 10px;">
+        <input type="password" id="pin-modal-input" inputmode="numeric" autocomplete="off" placeholder="PIN-код">
+      </div>
+      <p id="pin-modal-error" class="hidden" style="color: var(--danger); font-size: 0.88rem; margin-top: 8px;">Невірний PIN-код. Спробуйте ще раз.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="pin-modal-cancel">Скасувати</button>
+        <button type="button" class="btn btn-primary" id="pin-modal-submit">Увійти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const APP_CONFIG = {
+        APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzfMYaDRsuza7d-dKlUFkAayML8JBINB4LRfRHK_S_hi_hYv1dniIaejurKvEler53q/exec',
+        REQUIRE_ACCESS_CODE: true,
+        STUDENT_ACCESS_HASH: '7aa4cc70',
+        TEACHER_PIN_HASH: 'd971a061'
+      };
+
+      function hashPin(str) {
+        const s = 'nus7_salt_' + String(str);
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16).padStart(8, '0');
+      }
+
+      const STORAGE_KEY = 'nus7_algo_test_v4';
+      const LOCAL_SUBMISSIONS_KEY = 'nus7_local_submissions_v1';
+      const TOTAL_SECONDS = 45 * 60;
+
+      const DEFAULT_TRACK_B_CODE = [
+        'from tkinter import *',
+        '',
+        'def change():',
+        '    root.config(bg=blue)',
+        "    showinfo('Готово', 'Колір змінено!')",
+        '',
+        'root = Tk()',
+        "root.bind('<1>', change)",
+        'root.mainloop()'
+      ].join('\n');
+
+      const CALC_VARIANTS = [
+        { id: 1, threshold: 10, sub: 4, mul: 3, arg1: 15, arg2: 4, ans1: 11, ans2: 12 },
+        { id: 2, threshold: 8, sub: 3, mul: 2, arg1: 14, arg2: 5, ans1: 11, ans2: 10 },
+        { id: 3, threshold: 12, sub: 5, mul: 2, arg1: 18, arg2: 6, ans1: 13, ans2: 12 },
+        { id: 4, threshold: 9, sub: 2, mul: 3, arg1: 13, arg2: 3, ans1: 11, ans2: 9 }
+      ];
+
+      const GEO_VARIANTS = [
+        { str: '500x300+100+50', w: 500, h: 300, x: 100, y: 50 },
+        { str: '480x320+120+60', w: 480, h: 320, x: 120, y: 60 },
+        { str: '600x400+80+40', w: 600, h: 400, x: 80, y: 40 },
+        { str: '450x350+150+70', w: 450, h: 350, x: 150, y: 70 }
+      ];
+
+      const GR1_MCQ_BANK = [
+        {
+          id: 'q1',
+          prompt: '1. Яка програма-транслятор виконує код Python рядок за рядком?',
+          options: [
+            { id: 'interp', text: 'Інтерпретатор', correct: true },
+            { id: 'comp', text: 'Компілятор', correct: false },
+            { id: 'word', text: 'Текстовий процесор', correct: false },
+            { id: 'arch', text: 'Архіватор', correct: false }
+          ]
+        },
+        {
+          id: 'q2',
+          prompt: "2. Якого типу буде змінна a після виконання a = input('Введіть число: ')?",
+          options: [
+            { id: 'str', text: 'Рядок тексту (str)', correct: true },
+            { id: 'int', text: 'Ціле число (int)', correct: false },
+            { id: 'float', text: 'Дробове число (float)', correct: false },
+            { id: 'bool', text: 'Логічне значення (bool)', correct: false }
+          ]
+        },
+        {
+          id: 'q3',
+          prompt: '3. Яке службове слово використовують у Python для створення функції?',
+          options: [
+            { id: 'def', text: 'def', correct: true },
+            { id: 'if', text: 'if', correct: false },
+            { id: 'import', text: 'import', correct: false },
+            { id: 'return', text: 'return', correct: false }
+          ]
+        },
+        {
+          id: 'q4',
+          prompt: '4. Де розташований початок координат (0; 0) на полотні Canvas і куди напрямлена вісь Y?',
+          options: [
+            { id: 'tl_down', text: 'У лівому верхньому куті, вісь Y напрямлена униз', correct: true },
+            { id: 'bl_up', text: 'У лівому нижньому куті, вісь Y напрямлена вгору', correct: false },
+            { id: 'center_up', text: 'У центрі полотна, вісь Y напрямлена вгору', correct: false },
+            { id: 'tr_down', text: 'У правому верхньому куті, вісь Y напрямлена униз', correct: false }
+          ]
+        }
+      ];
+
+      const GR1_MATCH_ITEMS = [
+        { id: 'm1', code: 'if ... elif ... else', answer: 'multi' },
+        { id: 'm2', code: 'return', answer: 'ret' },
+        { id: 'm3', code: 'c.create_oval(...)', answer: 'oval' },
+        { id: 'm4', code: 'x = 10', answer: 'assign' }
+      ];
+
+      const GR1_MATCH_OPTIONS = [
+        { id: 'multi', text: 'Багатоальтернативне розгалуження' },
+        { id: 'ret', text: 'Повернення результату роботи функції' },
+        { id: 'oval', text: 'Малювання кола або овалу на полотні Canvas' },
+        { id: 'assign', text: 'Присвоювання змінній нового значення' }
+      ];
+
+      const TRACK_A_CHECKLISTS = {
+        medium: [
+          'Вікно створено через Tk() та має розмір 400x300',
+          'Подія <1> прив’язана через bind() до функції з параметром event',
+          'У функції змінюється колір фону (bg) та заголовок вікна (title)'
+        ],
+        sufficient: [
+          'Створено полотно Canvas розміром 400x400 та розміщено через pack()',
+          'Намальовано будиночок або сніговика з щонайменше 3 геометричних фігур',
+          'Використано параметри заливки fill та контуру outline'
+        ],
+        high: [
+          'Вікно має розмір 450x350 та викликає власну процедуру def для емблеми',
+          'Прив’язано подію <1> зі спливним вікном showinfo()',
+          'Прив’язано подію <KeyPress> із попередженням showwarning()'
+        ]
+      };
+
+      const GR3_EVENT_ITEMS = [
+        { id: 'e1', code: "'<1>'", answer: 'left_click' },
+        { id: 'e2', code: "'<Double-1>'", answer: 'dbl_click' },
+        { id: 'e3', code: "'<KeyPress>'", answer: 'key' },
+        { id: 'e4', code: "'<Destroy>'", answer: 'destroy' }
+      ];
+
+      const GR3_EVENT_OPTIONS = [
+        { id: 'left_click', text: 'Одинарне клацання лівою кнопкою миші' },
+        { id: 'dbl_click', text: 'Подвійне клацання лівою кнопкою миші' },
+        { id: 'key', text: 'Натискання будь-якої клавіші на клавіатурі' },
+        { id: 'destroy', text: 'Закривання вікна програми' }
+      ];
+
+      const GR3_IDLE_STEPS = [
+        { id: 's1', text: 'Відкрити нове вікно редактора: File → New File', correct: true },
+        { id: 's2', text: 'Зберегти файл із розширенням .py (File → Save)', correct: true },
+        { id: 's3', text: 'Запустити програму клавішею F5 або командою Run → Run Module', correct: true },
+        { id: 's4', text: 'Зберегти файл у форматі .docx через текстовий редактор', correct: false },
+        { id: 's5', text: 'Писати весь багаторядковий код прямо після символів >>> у Shell', correct: false }
+      ];
+
+      const GR3_IMPORTS = [
+        { id: 'i1', text: 'from tkinter import *', correct: true },
+        { id: 'i2', text: 'from tkinter.messagebox import *', correct: true },
+        { id: 'i3', text: 'import tkinter.canvas as showinfo', correct: false },
+        { id: 'i4', text: 'from python import Tk, showinfo', correct: false },
+        { id: 'i5', text: 'include <tkinter.h>', correct: false }
+      ];
+
+      const GR4_CASES = [
+        {
+          id: 'c1',
+          title: 'Кейс 1. «Чужий файл super_game.py»',
+          story: 'Учень отримав у невідомому чаті файл super_game.py і хоче одразу запустити його в IDLE, щоб подивитися гру.',
+          checkboxPrompt: 'Оберіть 2 безпечні дії перед запуском (2 бали):',
+          options: [
+            { id: 'c1_ok1', text: 'Відкрити файл у редакторі та переглянути код (перевірити імпорти os, shutil, роботу з файлами чи мережею)', correct: true },
+            { id: 'c1_ok2', text: 'Не запускати незнайомі скрипти з чатів без перевірки коду та антивірусу', correct: true },
+            { id: 'c1_bad1', text: 'Одразу запустити файл в IDLE через F5 — якщо це звичайний .py-скрипт, він покаже лише вікно гри', correct: false },
+            { id: 'c1_bad2', text: 'Тимчасово вимкнути захисник системи, якщо браузер або антивірус попереджає про невідомий файл', correct: false }
+          ],
+          openPrompt: 'Поясніть, які ризики несе запуск неперевіреного коду Python та назвіть 2 власні правила безпеки (2 бали):'
+        },
+        {
+          id: 'c2',
+          title: 'Кейс 2. «Ділення на 0 та введення тексту»',
+          story: 'У калькуляторі користувач вводить два числа у поля, але іноді залишає дільник рівним 0 або помилково вводить літери.',
+          checkboxPrompt: 'Оберіть 2 правильні дії розробника (2 бали):',
+          options: [
+            { id: 'c2_ok1', text: 'Перевірити дільник умовою if b == 0 перед діленням, щоб уникнути аварійного завершення програми', correct: true },
+            { id: 'c2_ok2', text: 'Повідомити користувача про некоректне введення за допомогою showerror() або showwarning()', correct: true },
+            { id: 'c2_bad1', text: 'Виводити повідомлення про проблему звичайним print() у консоль — у віконній програмі цього достатньо', correct: false },
+            { id: 'c2_bad2', text: "Використати showinfo('Результат', 'Ділення виконано'), підставивши замість нуля одиницю без попередження", correct: false }
+          ],
+          openPrompt: 'Що станеться без перевірки if і яке вікно повідомлення (showerror чи showwarning) доречніше показати користувачу та чому? (2 бали)'
+        },
+        {
+          id: 'c3',
+          title: 'Кейс 3. «Код від чат-бота як власна робота»',
+          story: 'Учень скопіював готову програму з чат-бота і здав її на оцінку, не прочитавши жодного рядка та не знаючи, що робить функція bind().',
+          checkboxPrompt: 'Оберіть 2 відповідальні підходи до навчання з ШІ (2 бали):',
+          options: [
+            { id: 'c3_ok1', text: 'Розібрати кожен рядок коду, перевірити його роботу та за потреби змінити й пояснити самостійно', correct: true },
+            { id: 'c3_ok2', text: 'Дотримуватися академічної доброчесності: не подавати незрозумілий згенерований код як власну роботу', correct: true },
+            { id: 'c3_bad1', text: 'Здати програму без змін, якщо вона запускається без синтаксичних помилок — головне, що вікно відкривається', correct: false },
+            { id: 'c3_bad2', text: 'Перейменувати змінні в чужому коді на свої, не розбираючись у логіці функцій', correct: false }
+          ],
+          openPrompt: 'Чому така поведінка порушує академічну доброчесність і навіщо програмісту розуміти кожен рядок свого коду? (2 бали)'
+        }
+      ];
+
+      // --- Web Audio API ---
+      let audioCtx = null;
+      function playTone(freq, durationMs, type) {
+        if (state && state.soundMuted) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationMs / 1000);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + durationMs / 1000);
+        } catch (e) {}
+      }
+
+      // --- Helpers ---
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function highlightPython(code) {
+        const tokenRe = /(#[^\n]*|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|\b(?:def|if|elif|else|return|from|import|as|for|in|while|True|False|None|and|or|not)\b|\b(?:Tk|Canvas|showinfo|showwarning|showerror|input|print|int|float|str|range|len|bind|config|mainloop|pack|create_oval|create_rectangle|create_polygon|geometry)\b|\b\d+(?:\.\d+)?\b)/g;
+        let out = '';
+        let last = 0;
+        let m;
+        while ((m = tokenRe.exec(code)) !== null) {
+          out += escapeHtml(code.slice(last, m.index));
+          const tok = m[0];
+          let cls = '';
+          if (tok.startsWith('#')) cls = 'py-com';
+          else if (tok.startsWith("'") || tok.startsWith('"')) cls = 'py-str';
+          else if (/^\d/.test(tok)) cls = 'py-num';
+          else if (/^(def|if|elif|else|return|from|import|as|for|in|while|True|False|None|and|or|not)$/.test(tok)) cls = 'py-kw';
+          else cls = 'py-bi';
+          out += '<span class="' + cls + '">' + escapeHtml(tok) + '</span>';
+          last = tokenRe.lastIndex;
+        }
+        out += escapeHtml(code.slice(last));
+        return out;
+      }
+
+      function createInitialState() {
+        const mcqOrder = {};
+        GR1_MCQ_BANK.forEach((q) => {
+          mcqOrder[q.id] = shuffleArray(q.options.map((o) => o.id));
+        });
+        const gr4Shuffles = {};
+        GR4_CASES.forEach((cs) => {
+          gr4Shuffles[cs.id] = shuffleArray(cs.options.map((o) => o.id));
+        });
+
+        return {
+          submissionId: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          started: false,
+          finished: false,
+          submittedRemote: false,
+          submitError: '',
+          activeTab: 'gr1',
+          soundMuted: false,
+          studentName: '',
+          studentClass: '',
+          customClass: '',
+          bjdAccepted: false,
+          startTimestamp: null,
+          endTimestamp: null,
+          remainingSeconds: TOTAL_SECONDS,
+          elapsedSeconds: 0,
+          tabSwitches: 0,
+          pasteEvents: 0,
+          variant: {
+            calcIdx: Math.floor(Math.random() * CALC_VARIANTS.length),
+            geoIdx: Math.floor(Math.random() * GEO_VARIANTS.length)
+          },
+          shuffles: {
+            mcq: mcqOrder,
+            gr1MatchRight: shuffleArray(GR1_MATCH_OPTIONS.map((o) => o.id)),
+            gr3EventsRight: shuffleArray(GR3_EVENT_OPTIONS.map((o) => o.id)),
+            gr3IdleSteps: shuffleArray(GR3_IDLE_STEPS.map((s) => s.id)),
+            gr3Imports: shuffleArray(GR3_IMPORTS.map((i) => i.id)),
+            gr4Cases: gr4Shuffles
+          },
+          gr1: {
+            mcq: {},
+            match: {},
+            trace15: '',
+            trace4: '',
+            traceOpen: ''
+          },
+          gr2: {
+            track: 'A',
+            level: 'medium',
+            trackACode: '',
+            trackAChecks: {},
+            trackBFixCode: DEFAULT_TRACK_B_CODE,
+            trackBChecked: false,
+            gridCells: [],
+            lastGridCell: null,
+            trackBDrawCode: ''
+          },
+          gr3: {
+            events: {},
+            idleSteps: [],
+            idleOpen: '',
+            imports: [],
+            geoW: '',
+            geoH: '',
+            geoX: '',
+            geoY: ''
+          },
+          gr4: {
+            c1Checks: [],
+            c1Open: '',
+            c2Checks: [],
+            c2Open: '',
+            c3Checks: [],
+            c3Open: ''
+          }
+        };
+      }
+
+      let state = loadState();
+      let timerId = null;
+      let modalConfirmHandler = null;
+      let pinSuccessHandler = null;
+      let toastTimer = null;
+      let activeMatchPick = { gr1: null, gr3: null };
+      let teacherSessionPin = '';
+      let teacherSubmissions = [];
+      let selectedSubmissionId = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createInitialState();
+          const parsed = JSON.parse(raw);
+          const fresh = createInitialState();
+          return {
+            ...fresh,
+            ...parsed,
+            variant: { ...fresh.variant, ...(parsed.variant || {}) },
+            shuffles: { ...fresh.shuffles, ...(parsed.shuffles || {}) },
+            gr1: { ...fresh.gr1, ...(parsed.gr1 || {}) },
+            gr2: { ...fresh.gr2, ...(parsed.gr2 || {}) },
+            gr3: { ...fresh.gr3, ...(parsed.gr3 || {}) },
+            gr4: { ...fresh.gr4, ...(parsed.gr4 || {}) }
+          };
+        } catch (e) {
+          return createInitialState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadLocalSubmissions() {
+        try {
+          const raw = localStorage.getItem(LOCAL_SUBMISSIONS_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveLocalSubmissions(list) {
+        try {
+          localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function upsertLocalSubmission(sub) {
+        const list = loadLocalSubmissions();
+        const idx = list.findIndex((x) => x.id === sub.id);
+        if (idx >= 0) list[idx] = sub;
+        else list.unshift(sub);
+        saveLocalSubmissions(list);
+      }
+
+      function getCalcVariant() {
+        return CALC_VARIANTS[state.variant.calcIdx] || CALC_VARIANTS[0];
+      }
+
+      function getGeoVariant() {
+        return GEO_VARIANTS[state.variant.geoIdx] || GEO_VARIANTS[0];
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('hidden');
+        }, 3400);
+      }
+
+      function openModal(title, message, confirmText, isDanger, onConfirm) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-message').textContent = message;
+        const confirmBtn = document.getElementById('modal-confirm');
+        confirmBtn.textContent = confirmText;
+        confirmBtn.className = isDanger ? 'btn btn-danger' : 'btn btn-primary';
+        modalConfirmHandler = onConfirm;
+        document.getElementById('modal-backdrop').classList.remove('hidden');
+      }
+
+      function closeModal() {
+        document.getElementById('modal-backdrop').classList.add('hidden');
+        modalConfirmHandler = null;
+      }
+
+      document.getElementById('modal-cancel').addEventListener('click', closeModal);
+      document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeModal();
+      });
+      document.getElementById('modal-confirm').addEventListener('click', () => {
+        const fn = modalConfirmHandler;
+        closeModal();
+        if (typeof fn === 'function') fn();
+      });
+
+      // --- PIN Modal ---
+      const pinBackdrop = document.getElementById('pin-modal-backdrop');
+      const pinInput = document.getElementById('pin-modal-input');
+      const pinErr = document.getElementById('pin-modal-error');
+
+      function requestTeacherPin(title, desc, onSuccess) {
+        document.getElementById('pin-modal-title').textContent = title || 'Вхід для вчителя';
+        document.getElementById('pin-modal-desc').textContent = desc || 'Введіть PIN-код вчителя.';
+        pinInput.value = '';
+        pinErr.classList.add('hidden');
+        pinSuccessHandler = onSuccess;
+        pinBackdrop.classList.remove('hidden');
+        setTimeout(() => pinInput.focus(), 50);
+      }
+
+      function closePinModal() {
+        pinBackdrop.classList.add('hidden');
+        pinSuccessHandler = null;
+      }
+
+      function submitPinModal() {
+        const entered = pinInput.value.trim();
+        if (hashPin(entered) === APP_CONFIG.TEACHER_PIN_HASH) {
+          teacherSessionPin = entered;
+          const fn = pinSuccessHandler;
+          closePinModal();
+          if (typeof fn === 'function') fn();
+        } else {
+          pinErr.classList.remove('hidden');
+          pinInput.select();
+        }
+      }
+
+      document.getElementById('pin-modal-cancel').addEventListener('click', closePinModal);
+      pinBackdrop.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closePinModal();
+      });
+      document.getElementById('pin-modal-submit').addEventListener('click', submitPinModal);
+      pinInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitPinModal();
+        }
+      });
+
+      // --- Anti-Cheat ---
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('.no-select') && !e.target.closest('input, textarea, select')) {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener('copy', (e) => {
+        if (e.target.closest('.no-select') && !e.target.closest('input, textarea, select')) {
+          e.preventDefault();
+          showToast('Копіювання умов завдань вимкнено');
+        }
+      });
+
+      function registerPasteDetector(textareaEl) {
+        if (!textareaEl) return;
+        textareaEl.addEventListener('paste', () => {
+          if (!state.started || state.finished) return;
+          state.pasteEvents += 1;
+          saveState();
+          updateTopStudentMeta();
+          showToast('Вставлення тексту зафіксовано. Пояснення краще писати своїми словами.');
+        });
+      }
+
+      // --- Sound Toggle ---
+      function renderSoundBtn() {
+        const btn = document.getElementById('btn-sound-toggle');
+        btn.textContent = state.soundMuted ? '🔇' : '🔊';
+        btn.setAttribute('aria-label', state.soundMuted ? 'Увімкнути звук' : 'Вимкнути звук');
+      }
+
+      document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+        state.soundMuted = !state.soundMuted;
+        saveState();
+        renderSoundBtn();
+        if (!state.soundMuted) playTone(520, 70, 'sine');
+      });
+
+      // --- Registration Screen ---
+      const regName = document.getElementById('reg-name');
+      const regClass = document.getElementById('reg-class');
+      const regCustomWrap = document.getElementById('reg-custom-class-wrap');
+      const regCustomClass = document.getElementById('reg-custom-class');
+      const regAccessWrap = document.getElementById('reg-access-wrap');
+      const regAccessCode = document.getElementById('reg-access-code');
+      const regBjd = document.getElementById('reg-bjd');
+      const btnStart = document.getElementById('btn-start');
+
+      function getEffectiveClass() {
+        if (state.studentClass === 'Інший') {
+          return (state.customClass || '').trim();
+        }
+        return state.studentClass;
+      }
+
+      function validateStart() {
+        const nameOk = regName.value.trim().length >= 3;
+        const clsVal = regClass.value === 'Інший' ? regCustomClass.value.trim() : regClass.value;
+        const clsOk = clsVal.length >= 2;
+        const codeRequired = Boolean(APP_CONFIG.REQUIRE_ACCESS_CODE);
+        const codeOk = !codeRequired || hashPin(regAccessCode.value.trim()) === APP_CONFIG.STUDENT_ACCESS_HASH;
+        const bjdOk = regBjd.checked;
+        btnStart.disabled = !(nameOk && clsOk && codeOk && bjdOk);
+        document.getElementById('bjd-check-label').classList.toggle('selected', bjdOk);
+      }
+
+      regName.addEventListener('input', () => {
+        state.studentName = regName.value;
+        saveState();
+        validateStart();
+      });
+
+      regClass.addEventListener('change', () => {
+        state.studentClass = regClass.value;
+        regCustomWrap.classList.toggle('hidden', regClass.value !== 'Інший');
+        saveState();
+        validateStart();
+      });
+
+      regCustomClass.addEventListener('input', () => {
+        state.customClass = regCustomClass.value;
+        saveState();
+        validateStart();
+      });
+
+      regAccessCode.addEventListener('input', validateStart);
+
+      regBjd.addEventListener('change', () => {
+        state.bjdAccepted = regBjd.checked;
+        saveState();
+        validateStart();
+      });
+
+      btnStart.addEventListener('click', () => {
+        const now = Date.now();
+        state.studentName = regName.value.trim();
+        state.studentClass = regClass.value;
+        state.customClass = regCustomClass.value.trim();
+        state.started = true;
+        state.startTimestamp = now;
+        state.endTimestamp = now + TOTAL_SECONDS * 1000;
+        saveState();
+        playTone(540, 90, 'sine');
+        enterTestScreen();
+      });
+
+      // --- Wordwall Tap-to-Match Renderer ---
+      function renderTapMatch(containerEl, leftItems, rightOptions, rightOrderIds, matchMap, pickKey, onUpdate) {
+        containerEl.innerHTML = '';
+
+        const grid = document.createElement('div');
+        grid.className = 'tap-match-grid';
+
+        const leftCol = document.createElement('div');
+        leftCol.className = 'tap-match-col';
+        leftCol.innerHTML = '<div class="tap-match-col-title">1. Конструкція / подія</div>';
+
+        const rightCol = document.createElement('div');
+        rightCol.className = 'tap-match-col';
+        rightCol.innerHTML = '<div class="tap-match-col-title">2. Відповідне пояснення</div>';
+
+        const leftIndexMap = {};
+        const rightToLeft = {};
+        leftItems.forEach((item, idx) => {
+          leftIndexMap[item.id] = idx;
+          const rId = matchMap[item.id];
+          if (rId) rightToLeft[rId] = item.id;
+        });
+
+        leftItems.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isPaired = Boolean(matchMap[item.id]);
+          const isPicked = activeMatchPick[pickKey] === item.id;
+          let cls = 'match-card';
+          if (isPicked) cls += ' active-pick';
+          else if (isPaired) cls += ' pair-' + (idx % 4);
+          btn.className = cls;
+
+          const labelSpan = document.createElement('span');
+          labelSpan.innerHTML = '<code class="inline-code">' + escapeHtml(item.code) + '</code>';
+          btn.appendChild(labelSpan);
+
+          if (isPaired) {
+            const badge = document.createElement('span');
+            badge.className = 'pair-badge';
+            badge.textContent = String(idx + 1);
+            btn.appendChild(badge);
+          }
+
+          btn.addEventListener('click', () => {
+            if (activeMatchPick[pickKey] === item.id) {
+              activeMatchPick[pickKey] = null;
+            } else if (isPaired && !activeMatchPick[pickKey]) {
+              delete matchMap[item.id];
+              playTone(360, 50, 'triangle');
+              onUpdate();
+              return;
+            } else {
+              activeMatchPick[pickKey] = item.id;
+              playTone(480, 45, 'sine');
+            }
+            renderTapMatch(containerEl, leftItems, rightOptions, rightOrderIds, matchMap, pickKey, onUpdate);
+          });
+
+          leftCol.appendChild(btn);
+        });
+
+        const orderedRight = rightOrderIds
+          .map((id) => rightOptions.find((o) => o.id === id))
+          .filter(Boolean);
+
+        orderedRight.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const pairedLeftId = rightToLeft[opt.id];
+          let cls = 'match-card';
+          if (pairedLeftId) {
+            cls += ' pair-' + (leftIndexMap[pairedLeftId] % 4);
+          }
+          btn.className = cls;
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = opt.text;
+          btn.appendChild(textSpan);
+
+          if (pairedLeftId) {
+            const badge = document.createElement('span');
+            badge.className = 'pair-badge';
+            badge.textContent = String(leftIndexMap[pairedLeftId] + 1);
+            btn.appendChild(badge);
+          }
+
+          btn.addEventListener('click', () => {
+            const pickedLeft = activeMatchPick[pickKey];
+            if (pickedLeft) {
+              Object.keys(matchMap).forEach((k) => {
+                if (matchMap[k] === opt.id) delete matchMap[k];
+              });
+              matchMap[pickedLeft] = opt.id;
+              activeMatchPick[pickKey] = null;
+              playTone(620, 65, 'sine');
+              onUpdate();
+            } else if (pairedLeftId) {
+              delete matchMap[pairedLeftId];
+              playTone(360, 50, 'triangle');
+              onUpdate();
+            } else {
+              showToast('Спочатку натисніть на картку зліва');
+            }
+          });
+
+          rightCol.appendChild(btn);
+        });
+
+        grid.appendChild(leftCol);
+        grid.appendChild(rightCol);
+        containerEl.appendChild(grid);
+      }
+
+      // --- Render GR 1 ---
+      function renderGr1() {
+        const mcqContainer = document.getElementById('gr1-mcq-container');
+        mcqContainer.innerHTML = '';
+
+        GR1_MCQ_BANK.forEach((q) => {
+          const box = document.createElement('div');
+          box.className = 'question-box';
+
+          const title = document.createElement('div');
+          title.className = 'question-title';
+          title.textContent = q.prompt;
+          box.appendChild(title);
+
+          const optList = document.createElement('div');
+          optList.className = 'option-list';
+
+          const order = (state.shuffles.mcq && state.shuffles.mcq[q.id]) || q.options.map((o) => o.id);
+          order.forEach((optId) => {
+            const opt = q.options.find((o) => o.id === optId);
+            if (!opt) return;
+            const lbl = document.createElement('label');
+            const isSel = state.gr1.mcq[q.id] === opt.id;
+            lbl.className = 'option-item' + (isSel ? ' selected' : '');
+
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = 'gr1_mcq_' + q.id;
+            input.value = opt.id;
+            input.checked = isSel;
+            input.addEventListener('change', () => {
+              state.gr1.mcq[q.id] = opt.id;
+              saveState();
+              playTone(500, 45, 'sine');
+              renderGr1McqSelections(box, opt.id);
+              updateProgress();
+            });
+
+            const span = document.createElement('span');
+            span.className = 'option-text';
+            span.textContent = opt.text;
+
+            lbl.appendChild(input);
+            lbl.appendChild(span);
+            optList.appendChild(lbl);
+          });
+
+          box.appendChild(optList);
+          mcqContainer.appendChild(box);
+        });
+
+        renderGr1MatchBoard();
+
+        const cv = getCalcVariant();
+        document.getElementById('gr1-trace-code').innerHTML = highlightPython([
+          'def calc(x):',
+          '    if x > ' + cv.threshold + ':',
+          '        return x - ' + cv.sub,
+          '    else:',
+          '        return x * ' + cv.mul
+        ].join('\n'));
+
+        document.getElementById('lbl-trace-1').innerHTML =
+          'Виклик <code class="inline-code">calc(' + cv.arg1 + ')</code> (1 бал)';
+        document.getElementById('lbl-trace-2').innerHTML =
+          'Виклик <code class="inline-code">calc(' + cv.arg2 + ')</code> (1 бал)';
+        document.getElementById('chip-arg-1').textContent = 'x = ' + cv.arg1;
+        document.getElementById('chip-arg-2').textContent = 'x = ' + cv.arg2;
+
+        document.getElementById('gr1-trace-15').value = state.gr1.trace15;
+        document.getElementById('gr1-trace-4').value = state.gr1.trace4;
+        document.getElementById('gr1-trace-open').value = state.gr1.traceOpen;
+      }
+
+      function renderGr1MatchBoard() {
+        const container = document.getElementById('gr1-match-container');
+        renderTapMatch(
+          container,
+          GR1_MATCH_ITEMS,
+          GR1_MATCH_OPTIONS,
+          state.shuffles.gr1MatchRight,
+          state.gr1.match,
+          'gr1',
+          () => {
+            saveState();
+            renderGr1MatchBoard();
+            updateProgress();
+          }
+        );
+      }
+
+      document.getElementById('btn-reset-gr1-match').addEventListener('click', () => {
+        state.gr1.match = {};
+        activeMatchPick.gr1 = null;
+        saveState();
+        renderGr1MatchBoard();
+        updateProgress();
+      });
+
+      function renderGr1McqSelections(box, selectedId) {
+        box.querySelectorAll('.option-item').forEach((lbl) => {
+          const inp = lbl.querySelector('input');
+          lbl.classList.toggle('selected', inp && inp.value === selectedId);
+        });
+      }
+
+      document.getElementById('gr1-trace-15').addEventListener('input', (e) => {
+        state.gr1.trace15 = e.target.value;
+        saveState();
+        updateProgress();
+      });
+      document.getElementById('gr1-trace-4').addEventListener('input', (e) => {
+        state.gr1.trace4 = e.target.value;
+        saveState();
+        updateProgress();
+      });
+      const gr1TraceOpenEl = document.getElementById('gr1-trace-open');
+      gr1TraceOpenEl.addEventListener('input', (e) => {
+        state.gr1.traceOpen = e.target.value;
+        saveState();
+        updateProgress();
+      });
+      registerPasteDetector(gr1TraceOpenEl);
+
+      // --- GR 2 ---
+      function enableCodeEditorTab(el) {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            const start = el.selectionStart;
+            const end = el.selectionEnd;
+            el.value = el.value.substring(0, start) + '    ' + el.value.substring(end);
+            el.selectionStart = el.selectionEnd = start + 4;
+            el.dispatchEvent(new Event('input'));
+          }
+        });
+      }
+
+      function evaluateTrackBFix(code) {
+        const hasMsgImport = /from\s+tkinter\.messagebox\s+import\s+(\*|showinfo)|import\s+tkinter\.messagebox|from\s+tkinter\s+import\s+messagebox/.test(code);
+        const hasEventParam = /def\s+change\s*\(\s*(?:\*\s*[a-zA-Z_][a-zA-Z0-9_]*|[a-zA-Z_][a-zA-Z0-9_]*(?:\s*=\s*[^)]+)?)\s*\)\s*:/.test(code);
+        const hasQuotedBlue = /(?:bg|background)\s*=\s*(['"])[a-zA-Z0-9#]+\1|root\s*\[\s*(['"])(?:bg|background)\2\s*\]\s*=\s*(['"])[a-zA-Z0-9#]+\3/.test(code);
+
+        const colorMatch = code.match(/(?:bg|background)\s*=\s*['"]([a-zA-Z0-9#]+)['"]|root\s*\[\s*['"](?:bg|background)['"]\s*\]\s*=\s*['"]([a-zA-Z0-9#]+)['"]/);
+        const pickedColor = (colorMatch && (colorMatch[1] || colorMatch[2])) || 'blue';
+
+        return {
+          pickedColor: pickedColor,
+          items: [
+            { ok: hasEventParam, err: "TypeError: change() takes 0 positional arguments but 1 was given (при події '<1>')" },
+            { ok: hasQuotedBlue, err: "NameError: name 'blue' is not defined" },
+            { ok: hasMsgImport, err: "NameError: name 'showinfo' is not defined" }
+          ]
+        };
+      }
+
+      function runTrackBSimulator() {
+        const outEl = document.getElementById('track-b-sim-output');
+        const badgeEl = document.getElementById('track-b-fix-badge');
+        outEl.innerHTML = '';
+
+        if (!state.gr2.trackBChecked) {
+          badgeEl.classList.add('hidden');
+          return;
+        }
+
+        const evalRes = evaluateTrackBFix(state.gr2.trackBFixCode);
+        const okCount = evalRes.items.filter((x) => x.ok).length;
+        const fails = evalRes.items.filter((x) => !x.ok);
+
+        badgeEl.classList.remove('hidden', 'badge-neutral', 'badge-success', 'badge-warning');
+        badgeEl.textContent = 'Виправлено: ' + okCount + ' / 3';
+
+        if (fails.length > 0) {
+          badgeEl.classList.add(okCount > 0 ? 'badge-warning' : 'badge-neutral');
+          const consoleBox = document.createElement('div');
+          consoleBox.className = 'sim-console';
+          consoleBox.innerHTML =
+            '<div style="color:#94a3b8; margin-bottom:6px;">=== IDLE Shell Simulator ===</div>' +
+            fails.map((f) => '<div class="sim-err-line">Traceback: ' + escapeHtml(f.err) + '</div>').join('');
+          outEl.appendChild(consoleBox);
+        } else {
+          badgeEl.classList.add('badge-success');
+          const wrap = document.createElement('div');
+          wrap.className = 'sim-tk-wrap';
+          wrap.innerHTML =
+            '<strong style="color:var(--success); font-size:0.9rem;">Програма запустилась без помилок! Натисніть на віконце нижче, щоб перевірити подію &lt;1&gt;:</strong>' +
+            '<div class="sim-tk-window">' +
+              '<div class="sim-tk-titlebar"><span>tk</span><span>✕</span></div>' +
+              '<div class="sim-tk-body" id="sim-tk-body">' +
+                '<span class="muted" style="font-size:0.8rem;">Клікніть по вікну (подія &lt;1&gt;)</span>' +
+              '</div>' +
+            '</div>';
+          outEl.appendChild(wrap);
+
+          const bodyEl = document.getElementById('sim-tk-body');
+          bodyEl.addEventListener('click', () => {
+            bodyEl.style.backgroundColor = evalRes.pickedColor;
+            bodyEl.innerHTML =
+              '<div class="sim-tk-dialog"><strong>Готово</strong><br>Колір змінено!</div>';
+            playTone(680, 75, 'sine');
+          });
+        }
+      }
+
+      function renderTrackAChecklist() {
+        const list = document.getElementById('track-a-checklist');
+        list.innerHTML = '';
+        const items = TRACK_A_CHECKLISTS[state.gr2.level] || TRACK_A_CHECKLISTS.medium;
+        items.forEach((text, idx) => {
+          const key = state.gr2.level + '_' + idx;
+          const checked = Boolean(state.gr2.trackAChecks[key]);
+          const lbl = document.createElement('label');
+          lbl.className = 'option-item' + (checked ? ' selected' : '');
+
+          const inp = document.createElement('input');
+          inp.type = 'checkbox';
+          inp.checked = checked;
+          inp.addEventListener('change', () => {
+            state.gr2.trackAChecks[key] = inp.checked;
+            lbl.classList.toggle('selected', inp.checked);
+            saveState();
+          });
+
+          const span = document.createElement('span');
+          span.className = 'option-text';
+          span.textContent = text;
+          lbl.appendChild(inp);
+          lbl.appendChild(span);
+          list.appendChild(lbl);
+        });
+      }
+
+      function renderCoordBoard() {
+        const board = document.getElementById('coord-board');
+        board.innerHTML = '';
+
+        const corner = document.createElement('div');
+        corner.className = 'coord-axis';
+        corner.textContent = 'Y\\X';
+        board.appendChild(corner);
+
+        for (let col = 0; col < 10; col++) {
+          const hdr = document.createElement('div');
+          hdr.className = 'coord-axis';
+          hdr.textContent = String(col * 20);
+          board.appendChild(hdr);
+        }
+
+        const activeSet = new Set(state.gr2.gridCells || []);
+
+        for (let row = 0; row < 10; row++) {
+          const yHdr = document.createElement('div');
+          yHdr.className = 'coord-axis';
+          yHdr.textContent = String(row * 20);
+          board.appendChild(yHdr);
+
+          for (let col = 0; col < 10; col++) {
+            const key = col + ',' + row;
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'coord-cell' + (activeSet.has(key) ? ' active' : '');
+            const x1 = col * 20;
+            const y1 = row * 20;
+            const x2 = x1 + 20;
+            const y2 = y1 + 20;
+            cell.title = '(' + x1 + ', ' + y1 + ') – (' + x2 + ', ' + y2 + ')';
+            cell.setAttribute('aria-label', 'Клітинка ' + x1 + ' на ' + y1);
+            cell.addEventListener('click', () => {
+              const set = new Set(state.gr2.gridCells || []);
+              if (set.has(key)) set.delete(key);
+              else set.add(key);
+              state.gr2.gridCells = Array.from(set);
+              state.gr2.lastGridCell = { x1, y1, x2, y2 };
+              saveState();
+              playTone(580, 35, 'sine');
+              renderCoordBoard();
+              updateProgress();
+            });
+            board.appendChild(cell);
+          }
+        }
+
+        const readout = document.getElementById('coord-last-text');
+        if (state.gr2.lastGridCell) {
+          const g = state.gr2.lastGridCell;
+          readout.textContent = 'Клітинка: (' + g.x1 + ', ' + g.y1 + ', ' + g.x2 + ', ' + g.y2 + ') · Виділено: ' + activeSet.size;
+        } else {
+          readout.textContent = 'Оберіть клітинку, щоб побачити (x1, y1, x2, y2)';
+        }
+      }
+
+      function extractColorAttr(argsStr, attrName) {
+        const re = new RegExp('\\b' + attrName + "\\s*=\\s*(['\"])([^'\"]+)\\1");
+        const m = argsStr.match(re);
+        return m ? m[2].trim() : null;
+      }
+
+      function renderCanvasPreview() {
+        const canvas = document.getElementById('live-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, 200, 200);
+
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        for (let i = 20; i < 200; i += 20) {
+          ctx.beginPath();
+          ctx.moveTo(i + 0.5, 0);
+          ctx.lineTo(i + 0.5, 200);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(0, i + 0.5);
+          ctx.lineTo(200, i + 0.5);
+          ctx.stroke();
+        }
+
+        const lines = (state.gr2.trackBDrawCode || '').split(/\r?\n/);
+        let cmdCount = 0;
+
+        lines.forEach((rawLine) => {
+          const line = rawLine.trim();
+          if (!line || line.startsWith('#')) return;
+          const m = line.match(/create_(rectangle|oval|polygon)\s*\(([^)]*)\)/);
+          if (!m) return;
+
+          const shape = m[1];
+          const argsStr = m[2];
+          const positionalPart = argsStr.replace(/\b[a-zA-Z_][a-zA-Z0-9_]*\s*=.*$/, '');
+          const nums = (positionalPart.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+
+          const fill = extractColorAttr(argsStr, 'fill');
+          const outline = extractColorAttr(argsStr, 'outline');
+
+          ctx.save();
+          ctx.beginPath();
+
+          if (shape === 'rectangle' && nums.length >= 4) {
+            const x = Math.min(nums[0], nums[2]);
+            const y = Math.min(nums[1], nums[3]);
+            const w = Math.abs(nums[2] - nums[0]);
+            const h = Math.abs(nums[3] - nums[1]);
+            ctx.rect(x, y, w, h);
+            cmdCount += 1;
+          } else if (shape === 'oval' && nums.length >= 4) {
+            const cx = (nums[0] + nums[2]) / 2;
+            const cy = (nums[1] + nums[3]) / 2;
+            const rx = Math.abs(nums[2] - nums[0]) / 2;
+            const ry = Math.abs(nums[3] - nums[1]) / 2;
+            ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+            cmdCount += 1;
+          } else if (shape === 'polygon' && nums.length >= 6) {
+            ctx.moveTo(nums[0], nums[1]);
+            for (let i = 2; i + 1 < nums.length; i += 2) {
+              ctx.lineTo(nums[i], nums[i + 1]);
+            }
+            ctx.closePath();
+            cmdCount += 1;
+          } else {
+            ctx.restore();
+            return;
+          }
+
+          if (fill && fill.toLowerCase() !== 'none') {
+            ctx.fillStyle = fill;
+            try { ctx.fill(); } catch (e) {}
+          }
+          if (outline !== '') {
+            ctx.strokeStyle = outline || '#0f172a';
+            ctx.lineWidth = 1.5;
+            try { ctx.stroke(); } catch (e) {}
+          }
+          ctx.restore();
+        });
+
+        document.getElementById('canvas-cmd-count').textContent = 'Команд: ' + cmdCount;
+      }
+
+      function renderGr2() {
+        const isA = state.gr2.track === 'A';
+        document.getElementById('btn-track-a').classList.toggle('active', isA);
+        document.getElementById('btn-track-b').classList.toggle('active', !isA);
+        document.getElementById('track-a-panel').classList.toggle('hidden', !isA);
+        document.getElementById('track-b-panel').classList.toggle('hidden', isA);
+
+        document.querySelectorAll('#track-a-levels .level-card').forEach((card) => {
+          card.classList.toggle('selected', card.dataset.level === state.gr2.level);
+        });
+
+        document.getElementById('gr2-track-a-code').value = state.gr2.trackACode;
+        document.getElementById('gr2-track-b-fix').value = state.gr2.trackBFixCode;
+        document.getElementById('gr2-track-b-draw').value = state.gr2.trackBDrawCode;
+
+        renderTrackAChecklist();
+        runTrackBSimulator();
+        renderCoordBoard();
+        renderCanvasPreview();
+      }
+
+      document.getElementById('btn-track-a').addEventListener('click', () => {
+        state.gr2.track = 'A';
+        saveState();
+        renderGr2();
+        updateProgress();
+      });
+      document.getElementById('btn-track-b').addEventListener('click', () => {
+        state.gr2.track = 'B';
+        saveState();
+        renderGr2();
+        updateProgress();
+      });
+
+      document.querySelectorAll('#track-a-levels .level-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.gr2.level = card.dataset.level;
+          saveState();
+          renderGr2();
+        });
+      });
+
+      const taCode = document.getElementById('gr2-track-a-code');
+      const tbFix = document.getElementById('gr2-track-b-fix');
+      const tbDraw = document.getElementById('gr2-track-b-draw');
+      enableCodeEditorTab(taCode);
+      enableCodeEditorTab(tbFix);
+      enableCodeEditorTab(tbDraw);
+
+      taCode.addEventListener('input', (e) => {
+        state.gr2.trackACode = e.target.value;
+        saveState();
+        updateProgress();
+      });
+      tbFix.addEventListener('input', (e) => {
+        state.gr2.trackBFixCode = e.target.value;
+        saveState();
+        if (state.gr2.trackBChecked) runTrackBSimulator();
+        updateProgress();
+      });
+      tbDraw.addEventListener('input', (e) => {
+        state.gr2.trackBDrawCode = e.target.value;
+        saveState();
+        renderCanvasPreview();
+        updateProgress();
+      });
+
+      document.getElementById('btn-check-track-b').addEventListener('click', () => {
+        state.gr2.trackBChecked = true;
+        saveState();
+        runTrackBSimulator();
+        const okCount = evaluateTrackBFix(state.gr2.trackBFixCode).items.filter((c) => c.ok).length;
+        playTone(okCount === 3 ? 680 : 380, 80, 'sine');
+        updateProgress();
+      });
+
+      document.getElementById('btn-reset-track-b').addEventListener('click', () => {
+        state.gr2.trackBFixCode = DEFAULT_TRACK_B_CODE;
+        state.gr2.trackBChecked = false;
+        saveState();
+        renderGr2();
+        updateProgress();
+        showToast('Початковий код із помилками відновлено');
+      });
+
+      document.getElementById('btn-clear-grid').addEventListener('click', () => {
+        state.gr2.gridCells = [];
+        state.gr2.lastGridCell = null;
+        saveState();
+        renderCoordBoard();
+      });
+
+      // --- GR 3 ---
+      function renderGr3EventsBoard() {
+        const eventsBox = document.getElementById('gr3-events-container');
+        renderTapMatch(
+          eventsBox,
+          GR3_EVENT_ITEMS,
+          GR3_EVENT_OPTIONS,
+          state.shuffles.gr3EventsRight,
+          state.gr3.events,
+          'gr3',
+          () => {
+            saveState();
+            renderGr3EventsBoard();
+            updateProgress();
+          }
+        );
+      }
+
+      document.getElementById('btn-reset-gr3-events').addEventListener('click', () => {
+        state.gr3.events = {};
+        activeMatchPick.gr3 = null;
+        saveState();
+        renderGr3EventsBoard();
+        updateProgress();
+      });
+
+      function renderGr3AlgoBuilder() {
+        const poolEl = document.getElementById('gr3-algo-pool');
+        const orderedEl = document.getElementById('gr3-algo-ordered');
+        poolEl.innerHTML = '';
+        orderedEl.innerHTML = '';
+
+        const chosen = state.gr3.idleSteps || [];
+        const stepOrder = state.shuffles.gr3IdleSteps || GR3_IDLE_STEPS.map((s) => s.id);
+
+        stepOrder.forEach((stepId) => {
+          const st = GR3_IDLE_STEPS.find((s) => s.id === stepId);
+          if (!st) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'algo-tile';
+          const already = chosen.includes(st.id);
+          btn.disabled = already;
+          btn.innerHTML = '<span>' + escapeHtml(st.text) + '</span><span>' + (already ? '✓' : '+') + '</span>';
+          btn.addEventListener('click', () => {
+            if (chosen.length >= 4) {
+              showToast('Максимум 4 кроки у списку — приберіть зайвий');
+              return;
+            }
+            if (!chosen.includes(st.id)) {
+              state.gr3.idleSteps = chosen.concat([st.id]);
+              saveState();
+              playTone(540, 50, 'sine');
+              renderGr3AlgoBuilder();
+              updateProgress();
+            }
+          });
+          poolEl.appendChild(btn);
+        });
+
+        if (chosen.length === 0) {
+          orderedEl.innerHTML = '<p class="muted" style="font-size:0.86rem; padding:12px 4px;">Список порожній. Натисніть на потрібні кроки зліва в правильному порядку.</p>';
+          return;
+        }
+
+        chosen.forEach((stepId, idx) => {
+          const st = GR3_IDLE_STEPS.find((s) => s.id === stepId);
+          if (!st) return;
+          const row = document.createElement('div');
+          row.className = 'algo-ordered-item';
+
+          const num = document.createElement('span');
+          num.className = 'algo-step-num';
+          num.textContent = 'Крок ' + (idx + 1);
+
+          const txt = document.createElement('span');
+          txt.style.flex = '1';
+          txt.style.fontSize = '0.88rem';
+          txt.textContent = st.text;
+
+          const ctrls = document.createElement('div');
+          ctrls.className = 'algo-step-controls';
+
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'btn btn-secondary btn-icon';
+          upBtn.textContent = '↑';
+          upBtn.disabled = idx === 0;
+          upBtn.setAttribute('aria-label', 'Підняти крок');
+          upBtn.addEventListener('click', () => {
+            const arr = chosen.slice();
+            const tmp = arr[idx - 1];
+            arr[idx - 1] = arr[idx];
+            arr[idx] = tmp;
+            state.gr3.idleSteps = arr;
+            saveState();
+            playTone(520, 40, 'sine');
+            renderGr3AlgoBuilder();
+          });
+
+          const downBtn = document.createElement('button');
+          downBtn.type = 'button';
+          downBtn.className = 'btn btn-secondary btn-icon';
+          downBtn.textContent = '↓';
+          downBtn.disabled = idx === chosen.length - 1;
+          downBtn.setAttribute('aria-label', 'Опустити крок');
+          downBtn.addEventListener('click', () => {
+            const arr = chosen.slice();
+            const tmp = arr[idx + 1];
+            arr[idx + 1] = arr[idx];
+            arr[idx] = tmp;
+            state.gr3.idleSteps = arr;
+            saveState();
+            playTone(460, 40, 'sine');
+            renderGr3AlgoBuilder();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-secondary btn-icon';
+          delBtn.textContent = '✕';
+          delBtn.setAttribute('aria-label', 'Видалити крок');
+          delBtn.addEventListener('click', () => {
+            state.gr3.idleSteps = chosen.filter((id) => id !== stepId);
+            saveState();
+            playTone(360, 45, 'triangle');
+            renderGr3AlgoBuilder();
+            updateProgress();
+          });
+
+          ctrls.appendChild(upBtn);
+          ctrls.appendChild(downBtn);
+          ctrls.appendChild(delBtn);
+
+          row.appendChild(num);
+          row.appendChild(txt);
+          row.appendChild(ctrls);
+          orderedEl.appendChild(row);
+        });
+      }
+
+      function renderGeoPreview() {
+        const w = Number(state.gr3.geoW);
+        const h = Number(state.gr3.geoH);
+        const x = Number(state.gr3.geoX);
+        const y = Number(state.gr3.geoY);
+
+        const winBox = document.getElementById('geo-win-box');
+        const winLbl = document.getElementById('geo-win-label');
+        const caption = document.getElementById('geo-preview-caption');
+
+        const hasSize = w > 0 && h > 0;
+        if (!hasSize) {
+          winBox.style.display = 'none';
+          caption.textContent = 'Введіть параметри, щоб побачити вікно на екрані';
+          return;
+        }
+
+        const safeX = Number.isFinite(x) && x >= 0 ? x : 0;
+        const safeY = Number.isFinite(y) && y >= 0 ? y : 0;
+        const leftPct = Math.min(92, (safeX / 1000) * 100);
+        const topPct = Math.min(88, (safeY / 600) * 100);
+        const widthPct = Math.max(10, Math.min(100 - leftPct, (w / 1000) * 100));
+        const heightPct = Math.max(12, Math.min(100 - topPct, (h / 600) * 100));
+
+        winBox.style.display = 'flex';
+        winBox.style.left = leftPct + '%';
+        winBox.style.top = topPct + '%';
+        winBox.style.width = widthPct + '%';
+        winBox.style.height = heightPct + '%';
+        winLbl.textContent = w + '×' + h;
+        caption.textContent = 'Вікно ' + w + '×' + h + ', відступ +' + safeX + '+' + safeY;
+      }
+
+      function renderGr3() {
+        renderGr3EventsBoard();
+        renderGr3AlgoBuilder();
+
+        document.getElementById('gr3-idle-open').value = state.gr3.idleOpen;
+
+        const impBox = document.getElementById('gr3-imports-container');
+        impBox.innerHTML = '';
+        const impOrder = state.shuffles.gr3Imports || GR3_IMPORTS.map((i) => i.id);
+        impOrder.forEach((impId) => {
+          const imp = GR3_IMPORTS.find((i) => i.id === impId);
+          if (!imp) return;
+          const checked = state.gr3.imports.includes(imp.id);
+          const lbl = document.createElement('label');
+          lbl.className = 'option-item' + (checked ? ' selected' : '');
+
+          const inp = document.createElement('input');
+          inp.type = 'checkbox';
+          inp.checked = checked;
+          inp.addEventListener('change', () => {
+            const set = new Set(state.gr3.imports);
+            if (inp.checked) set.add(imp.id);
+            else set.delete(imp.id);
+            state.gr3.imports = Array.from(set);
+            lbl.classList.toggle('selected', inp.checked);
+            saveState();
+            updateProgress();
+          });
+
+          const span = document.createElement('span');
+          span.className = 'option-text';
+          span.innerHTML = '<code class="inline-code">' + escapeHtml(imp.text) + '</code>';
+          lbl.appendChild(inp);
+          lbl.appendChild(span);
+          impBox.appendChild(lbl);
+        });
+
+        const gv = getGeoVariant();
+        document.getElementById('lbl-gr3-geo').innerHTML =
+          'Розшифруйте параметри виклику <code class="inline-code">root.geometry(\'' + escapeHtml(gv.str) + '\')</code> у пікселях (2 бали):';
+
+        document.getElementById('gr3-geo-w').value = state.gr3.geoW;
+        document.getElementById('gr3-geo-h').value = state.gr3.geoH;
+        document.getElementById('gr3-geo-x').value = state.gr3.geoX;
+        document.getElementById('gr3-geo-y').value = state.gr3.geoY;
+        renderGeoPreview();
+      }
+
+      const gr3IdleOpenEl = document.getElementById('gr3-idle-open');
+      gr3IdleOpenEl.addEventListener('input', (e) => {
+        state.gr3.idleOpen = e.target.value;
+        saveState();
+        updateProgress();
+      });
+      registerPasteDetector(gr3IdleOpenEl);
+
+      ['W', 'H', 'X', 'Y'].forEach((axis) => {
+        document.getElementById('gr3-geo-' + axis.toLowerCase()).addEventListener('input', (e) => {
+          state.gr3['geo' + axis] = e.target.value;
+          saveState();
+          renderGeoPreview();
+          updateProgress();
+        });
+      });
+
+      // --- GR 4 ---
+      function buildCaseSimulatorHtml(caseId) {
+        if (caseId === 'c1') {
+          return (
+            '<div class="chat-sim">' +
+              '<div class="chat-bubble">' +
+                '<div class="chat-author">Невідомий користувач · Чат</div>' +
+                '<div>Тримай круту гру на Python, запускай скоріше в IDLE!</div>' +
+                '<div class="file-pill">📎 super_game.py · 14 KB</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+        if (caseId === 'c2') {
+          return (
+            '<div class="chat-sim">' +
+              '<div class="calc-sim-bar">' +
+                '<span>10</span><span>÷</span><span class="calc-chip" style="color:var(--danger); border-color:var(--danger-border);">0</span><span>=</span><span>?</span>' +
+              '</div>' +
+              '<div class="dialog-chips">' +
+                '<span class="dialog-chip" style="color:#1d4ed8;">ℹ️ showinfo</span>' +
+                '<span class="dialog-chip" style="color:var(--warning);">⚠️ showwarning</span>' +
+                '<span class="dialog-chip" style="color:var(--danger);">⛔ showerror</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+        return (
+          '<div class="chat-sim">' +
+            '<div class="chat-bubble user">' +
+              '<div class="chat-author">👤 Учень</div>' +
+              '<div>Напиши готову програму з кнопкою та вікном на Python</div>' +
+            '</div>' +
+            '<div class="chat-bubble">' +
+              '<div class="chat-author">🤖 Чат-бот</div>' +
+              '<div>Ось готовий код із <code class="inline-code">bind()</code>... <span class="muted">(учень здав файл без читання)</span></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderGr4() {
+        const container = document.getElementById('gr4-cases-container');
+        container.innerHTML = '';
+
+        GR4_CASES.forEach((cs) => {
+          const card = document.createElement('div');
+          card.className = 'card no-select';
+
+          const head = document.createElement('div');
+          head.className = 'task-head';
+          head.innerHTML = '<h3>' + escapeHtml(cs.title) + '</h3><span class="badge badge-neutral">2 авто + 2 перевірка вчителем</span>';
+          card.appendChild(head);
+
+          const story = document.createElement('p');
+          story.textContent = cs.story;
+          card.appendChild(story);
+
+          const simWrap = document.createElement('div');
+          simWrap.innerHTML = buildCaseSimulatorHtml(cs.id);
+          card.appendChild(simWrap);
+
+          const cp = document.createElement('p');
+          cp.className = 'field-label';
+          cp.style.marginTop = '12px';
+          cp.textContent = cs.checkboxPrompt;
+          card.appendChild(cp);
+
+          const optList = document.createElement('div');
+          optList.className = 'option-list';
+          optList.style.marginBottom = '14px';
+
+          const checkKey = cs.id + 'Checks';
+          const openKey = cs.id + 'Open';
+          const optOrder = (state.shuffles.gr4Cases && state.shuffles.gr4Cases[cs.id]) || cs.options.map((o) => o.id);
+
+          optOrder.forEach((optId) => {
+            const opt = cs.options.find((o) => o.id === optId);
+            if (!opt) return;
+            const checked = state.gr4[checkKey].includes(opt.id);
+            const lbl = document.createElement('label');
+            lbl.className = 'option-item' + (checked ? ' selected' : '');
+
+            const inp = document.createElement('input');
+            inp.type = 'checkbox';
+            inp.checked = checked;
+            inp.addEventListener('change', () => {
+              const set = new Set(state.gr4[checkKey]);
+              if (inp.checked) set.add(opt.id);
+              else set.delete(opt.id);
+              state.gr4[checkKey] = Array.from(set);
+              lbl.classList.toggle('selected', inp.checked);
+              saveState();
+              updateProgress();
+            });
+
+            const span = document.createElement('span');
+            span.className = 'option-text';
+            span.textContent = opt.text;
+            lbl.appendChild(inp);
+            lbl.appendChild(span);
+            optList.appendChild(lbl);
+          });
+
+          card.appendChild(optList);
+
+          const openLbl = document.createElement('label');
+          openLbl.className = 'field-label';
+          openLbl.setAttribute('for', 'gr4-' + cs.id + '-open');
+          openLbl.textContent = cs.openPrompt;
+          card.appendChild(openLbl);
+
+          const ta = document.createElement('textarea');
+          ta.id = 'gr4-' + cs.id + '-open';
+          ta.placeholder = 'Напишіть коротке пояснення...';
+          ta.value = state.gr4[openKey];
+          ta.addEventListener('input', (e) => {
+            state.gr4[openKey] = e.target.value;
+            saveState();
+            updateProgress();
+          });
+          registerPasteDetector(ta);
+          card.appendChild(ta);
+
+          container.appendChild(card);
+        });
+      }
+
+      // --- Tabs & Navigation ---
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        saveState();
+
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === tabId);
+        });
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== 'panel-' + tabId);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-goto]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+      });
+
+      // --- Progress Calculation ---
+      function updateProgress() {
+        const gr1Done =
+          Object.keys(state.gr1.mcq).length +
+          Object.keys(state.gr1.match).length +
+          (String(state.gr1.trace15).trim() !== '' ? 1 : 0) +
+          (String(state.gr1.trace4).trim() !== '' ? 1 : 0) +
+          (state.gr1.traceOpen.trim() !== '' ? 1 : 0);
+        const gr1Total = 11;
+
+        let gr2Done = 0;
+        let gr2Total = 1;
+        if (state.gr2.track === 'A') {
+          gr2Total = 1;
+          gr2Done = state.gr2.trackACode.trim().length > 10 ? 1 : 0;
+        } else {
+          gr2Total = 2;
+          gr2Done =
+            (state.gr2.trackBFixCode.trim() !== DEFAULT_TRACK_B_CODE.trim() ? 1 : 0) +
+            (state.gr2.trackBDrawCode.trim().length > 5 ? 1 : 0);
+        }
+
+        const gr3Done =
+          Object.keys(state.gr3.events).length +
+          (state.gr3.idleSteps.length > 0 ? 1 : 0) +
+          (state.gr3.idleOpen.trim() !== '' ? 1 : 0) +
+          (state.gr3.imports.length > 0 ? 1 : 0) +
+          (String(state.gr3.geoW).trim() !== '' ? 1 : 0) +
+          (String(state.gr3.geoH).trim() !== '' ? 1 : 0) +
+          (String(state.gr3.geoX).trim() !== '' ? 1 : 0) +
+          (String(state.gr3.geoY).trim() !== '' ? 1 : 0);
+        const gr3Total = 11;
+
+        const gr4Done =
+          (state.gr4.c1Checks.length > 0 ? 1 : 0) +
+          (state.gr4.c1Open.trim() !== '' ? 1 : 0) +
+          (state.gr4.c2Checks.length > 0 ? 1 : 0) +
+          (state.gr4.c2Open.trim() !== '' ? 1 : 0) +
+          (state.gr4.c3Checks.length > 0 ? 1 : 0) +
+          (state.gr4.c3Open.trim() !== '' ? 1 : 0);
+        const gr4Total = 6;
+
+        document.getElementById('tab-sub-gr1').textContent = gr1Done + '/' + gr1Total + ' полів';
+        document.getElementById('tab-sub-gr2').textContent = gr2Done + '/' + gr2Total + ' завд.';
+        document.getElementById('tab-sub-gr3').textContent = gr3Done + '/' + gr3Total + ' полів';
+        document.getElementById('tab-sub-gr4').textContent = gr4Done + '/' + gr4Total + ' полів';
+
+        const totalDone = gr1Done + gr2Done + gr3Done + gr4Done;
+        const totalAll = gr1Total + gr2Total + gr3Total + gr4Total;
+        const pct = Math.round((totalDone / totalAll) * 100);
+
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-label').textContent = 'Виконано: ' + pct + '%';
+      }
+
+      // --- Real Wall-Clock Timer & Anti-Cheat ---
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function syncClock() {
+        if (!state.started || state.finished) return false;
+        const now = Date.now();
+        if (!state.endTimestamp) {
+          state.startTimestamp = now;
+          state.endTimestamp = now + state.remainingSeconds * 1000;
+        }
+        state.remainingSeconds = Math.max(0, Math.ceil((state.endTimestamp - now) / 1000));
+        state.elapsedSeconds = Math.min(TOTAL_SECONDS, Math.max(0, Math.round((now - state.startTimestamp) / 1000)));
+        saveState();
+        renderTimer();
+        if (state.remainingSeconds <= 0) {
+          if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+          finishTest(true);
+          return true;
+        }
+        return false;
+      }
+
+      function renderTimer() {
+        const el = document.getElementById('timer-display');
+        el.textContent = formatTime(state.remainingSeconds);
+        el.classList.remove('warn', 'danger');
+        if (state.remainingSeconds <= 60) {
+          el.classList.add('danger');
+        } else if (state.remainingSeconds <= 300) {
+          el.classList.add('warn');
+        }
+      }
+
+      function startTimer() {
+        if (timerId) clearInterval(timerId);
+        if (syncClock()) return;
+        timerId = setInterval(syncClock, 1000);
+      }
+
+      function updateTopStudentMeta() {
+        document.getElementById('top-student-name').textContent = state.studentName;
+        document.getElementById('top-student-meta').textContent =
+          'Клас ' + getEffectiveClass() + ' · Виходів: ' + state.tabSwitches +
+          (state.pasteEvents > 0 ? ' · Вставок: ' + state.pasteEvents : '');
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!state.started || state.finished) return;
+        if (document.hidden) {
+          state.tabSwitches += 1;
+          saveState();
+          updateTopStudentMeta();
+        } else {
+          syncClock();
+          if (state.tabSwitches > 0 && !state.finished) {
+            const banner = document.getElementById('tab-switch-warning');
+            document.getElementById('tab-switch-warning-text').textContent =
+              'Зафіксовано перемикання вкладки або згортання браузера (разом: ' + state.tabSwitches + '). Будь ласка, виконуйте роботу самостійно.';
+            banner.classList.remove('hidden');
+          }
+        }
+      });
+
+      document.getElementById('btn-dismiss-warn').addEventListener('click', () => {
+        document.getElementById('tab-switch-warning').classList.add('hidden');
+      });
+
+      // --- Scoring & Payload Builder ---
+      function scoreCheckboxSet(selectedIds, optionsList, maxPts) {
+        let score = 0;
+        optionsList.forEach((opt) => {
+          const picked = selectedIds.includes(opt.id);
+          if (picked && opt.correct) score += 1;
+          else if (picked && !opt.correct) score -= 1;
+        });
+        return Math.max(0, Math.min(maxPts, score));
+      }
+
+      function scoreIdleAlgorithm(chosenIds) {
+        if (!chosenIds || chosenIds.length === 0) return 0;
+        const traps = chosenIds.filter((id) => {
+          const st = GR3_IDLE_STEPS.find((s) => s.id === id);
+          return st && !st.correct;
+        }).length;
+        if (traps > 0) return 0;
+        if (chosenIds.length === 3 && chosenIds[0] === 's1' && chosenIds[1] === 's2' && chosenIds[2] === 's3') {
+          return 2;
+        }
+        if (chosenIds.length >= 2) return 1;
+        return 0;
+      }
+
+      function getNusLevelShort(totalScore) {
+        const s = Number(totalScore) || 0;
+        if (s >= 10) return 'Високий (10–12)';
+        if (s >= 7) return 'Достатній (7–9)';
+        if (s >= 4) return 'Середній (4–6)';
+        return 'Початковий (1–3)';
+      }
+
+      function computeScores() {
+        const cv = getCalcVariant();
+        const gv = getGeoVariant();
+
+        let gr1Auto = 0;
+        GR1_MCQ_BANK.forEach((q) => {
+          const pickedId = state.gr1.mcq[q.id];
+          const opt = q.options.find((o) => o.id === pickedId);
+          if (opt && opt.correct) gr1Auto += 1;
+        });
+        GR1_MATCH_ITEMS.forEach((m) => {
+          if (state.gr1.match[m.id] === m.answer) gr1Auto += 1;
+        });
+        if (String(state.gr1.trace15).trim() !== '' && Number(String(state.gr1.trace15).trim()) === cv.ans1) gr1Auto += 1;
+        if (String(state.gr1.trace4).trim() !== '' && Number(String(state.gr1.trace4).trim()) === cv.ans2) gr1Auto += 1;
+
+        let gr2Auto = 0;
+        let gr2Manual = 12;
+        let gr2Max = 12;
+        if (state.gr2.track === 'A') {
+          const levelMax = state.gr2.level === 'medium' ? 6 : state.gr2.level === 'sufficient' ? 9 : 12;
+          gr2Auto = 0;
+          gr2Manual = levelMax;
+          gr2Max = levelMax;
+        } else {
+          const evalRes = evaluateTrackBFix(state.gr2.trackBFixCode);
+          gr2Auto = evalRes.items.filter((c) => c.ok).length * 2;
+          gr2Manual = 6;
+          gr2Max = 12;
+        }
+
+        let gr3Auto = 0;
+        GR3_EVENT_ITEMS.forEach((ev) => {
+          if (state.gr3.events[ev.id] === ev.answer) gr3Auto += 1;
+        });
+        gr3Auto += scoreIdleAlgorithm(state.gr3.idleSteps);
+        gr3Auto += scoreCheckboxSet(state.gr3.imports, GR3_IMPORTS, 2);
+
+        let geoPts = 0;
+        if (String(state.gr3.geoW).trim() !== '' && Number(String(state.gr3.geoW).trim()) === gv.w) geoPts += 0.5;
+        if (String(state.gr3.geoH).trim() !== '' && Number(String(state.gr3.geoH).trim()) === gv.h) geoPts += 0.5;
+        if (String(state.gr3.geoX).trim() !== '' && Number(String(state.gr3.geoX).trim()) === gv.x) geoPts += 0.5;
+        if (String(state.gr3.geoY).trim() !== '' && Number(String(state.gr3.geoY).trim()) === gv.y) geoPts += 0.5;
+        gr3Auto += geoPts;
+
+        let gr4Auto = 0;
+        gr4Auto += scoreCheckboxSet(state.gr4.c1Checks, GR4_CASES[0].options, 2);
+        gr4Auto += scoreCheckboxSet(state.gr4.c2Checks, GR4_CASES[1].options, 2);
+        gr4Auto += scoreCheckboxSet(state.gr4.c3Checks, GR4_CASES[2].options, 2);
+
+        return {
+          gr1: { auto: gr1Auto, manualMax: 2, max: 12 },
+          gr2: { auto: gr2Auto, manualMax: gr2Manual, max: gr2Max },
+          gr3: { auto: gr3Auto, manualMax: 2, max: 12 },
+          gr4: { auto: gr4Auto, manualMax: 6, max: 12 }
+        };
+      }
+
+      function computeVerifyCode(scoresObj) {
+        const payload = [
+          state.studentName.trim().toLowerCase(),
+          getEffectiveClass().toLowerCase(),
+          state.variant.calcIdx,
+          state.variant.geoIdx,
+          [scoresObj.gr1.auto, scoresObj.gr2.auto, scoresObj.gr3.auto, scoresObj.gr4.auto].join('-'),
+          state.tabSwitches,
+          state.pasteEvents
+        ].join('|');
+
+        let h = 2166136261;
+        for (let i = 0; i < payload.length; i++) {
+          h ^= payload.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'V4-' + (h >>> 0).toString(16).toUpperCase().padStart(8, '0').slice(0, 6);
+      }
+
+      function getTrackLabel() {
+        if (state.gr2.track === 'A') {
+          const map = {
+            medium: 'Трек А (ПК) · Середній рівень (до 6 б.)',
+            sufficient: 'Трек А (ПК) · Достатній рівень (до 9 б.)',
+            high: 'Трек А (ПК) · Високий рівень (до 12 б.)'
+          };
+          return map[state.gr2.level] || 'Трек А (ПК)';
+        }
+        return 'Трек Б (Смартфон / без ПК)';
+      }
+
+      function buildSubmissionPayload() {
+        const sc = computeScores();
+        const verifyCode = computeVerifyCode(sc);
+        const variantStr = 'К-' + (state.variant.calcIdx + 1) + ' / Г-' + (state.variant.geoIdx + 1);
+        const idleTextList = (state.gr3.idleSteps || []).map((id, i) => {
+          const st = GR3_IDLE_STEPS.find((s) => s.id === id);
+          return (i + 1) + '. ' + (st ? st.text : id);
+        }).join('\n');
+
+        const cellsText = (state.gr2.gridCells || []).length
+          ? 'Клітинки сітки: ' + state.gr2.gridCells.join('; ')
+          : '';
+
+        return {
+          id: state.submissionId,
+          submittedAt: new Date().toISOString(),
+          studentName: state.studentName,
+          studentClass: getEffectiveClass(),
+          variant: variantStr,
+          elapsedSeconds: state.elapsedSeconds,
+          tabSwitches: state.tabSwitches,
+          pasteEvents: state.pasteEvents,
+          trackLabel: getTrackLabel(),
+          verifyCode: verifyCode,
+          status: 'Очікує',
+          auto: {
+            gr1: sc.gr1.auto,
+            gr2: sc.gr2.auto,
+            gr3: sc.gr3.auto,
+            gr4: sc.gr4.auto
+          },
+          manualMax: {
+            gr1: sc.gr1.manualMax,
+            gr2: sc.gr2.manualMax,
+            gr3: sc.gr3.manualMax,
+            gr4: sc.gr4.manualMax
+          },
+          max: {
+            gr1: sc.gr1.max,
+            gr2: sc.gr2.max,
+            gr3: sc.gr3.max,
+            gr4: sc.gr4.max
+          },
+          manual: { gr1: null, gr2: null, gr3: null, gr4: null },
+          totals: {
+            gr1: sc.gr1.auto,
+            gr2: sc.gr2.auto,
+            gr3: sc.gr3.auto,
+            gr4: sc.gr4.auto
+          },
+          comment: '',
+          answers: {
+            gr1Open: state.gr1.traceOpen.trim() || '—',
+            gr2Code: (state.gr2.track === 'A' ? state.gr2.trackACode : state.gr2.trackBFixCode).trim() || '—',
+            gr2Draw: state.gr2.track === 'B'
+              ? ((cellsText ? cellsText + '\n' : '') + (state.gr2.trackBDrawCode.trim() || '—'))
+              : '—',
+            gr3Algo: idleTextList || '—',
+            gr3Open: state.gr3.idleOpen.trim() || '—',
+            gr4C1: state.gr4.c1Open.trim() || '—',
+            gr4C2: state.gr4.c2Open.trim() || '—',
+            gr4C3: state.gr4.c3Open.trim() || '—'
+          }
+        };
+      }
+
+      // --- Student Confirmation Screen (NO SCORES) ---
+      function renderStudentConfirmation() {
+        const sub = buildSubmissionPayload();
+        const metaGrid = document.getElementById('report-meta-grid');
+        const metaItems = [
+          { label: 'Учень / учениця', value: sub.studentName },
+          { label: 'Клас', value: sub.studentClass },
+          { label: 'Витрачений час', value: formatTime(sub.elapsedSeconds) + ' з 45:00' },
+          { label: 'Обраний трек (ГР 2)', value: sub.trackLabel },
+          { label: 'Варіант та код квитанції', value: sub.variant + ' · ' + sub.verifyCode }
+        ];
+        metaGrid.innerHTML = metaItems.map((m) => (
+          '<div class="answer-review-item" style="margin:0;">' +
+            '<div class="muted" style="font-size:0.84rem;">' + escapeHtml(m.label) + '</div>' +
+            '<div style="font-weight:700; margin-top:2px;">' + escapeHtml(m.value) + '</div>' +
+          '</div>'
+        )).join('');
+
+        updateSubmitBadgeUI();
+      }
+
+      function updateSubmitBadgeUI() {
+        const badge = document.getElementById('submit-status-badge');
+        const retryBtn = document.getElementById('btn-retry-submit');
+        badge.className = 'badge';
+
+        if (!APP_CONFIG.APPS_SCRIPT_URL) {
+          badge.classList.add('badge-success');
+          badge.textContent = '✓ Роботу збережено локально (очікує підключення Google Таблиці або передачі файлу)';
+          retryBtn.classList.add('hidden');
+          return;
+        }
+
+        if (state.submittedRemote) {
+          badge.classList.add('badge-success');
+          badge.textContent = '✓ Результати успішно передано вчителю';
+          retryBtn.classList.add('hidden');
+        } else if (state.submitError) {
+          badge.classList.add('badge-warning');
+          badge.textContent = '⚠ Не вдалося надіслати автоматично — збережіть резервний файл або повторіть';
+          retryBtn.classList.remove('hidden');
+        } else {
+          badge.classList.add('badge-primary');
+          badge.textContent = 'Надсилання результатів вчителю...';
+          retryBtn.classList.add('hidden');
+        }
+      }
+
+      async function submitToGoogle(sub) {
+        if (!APP_CONFIG.APPS_SCRIPT_URL) return;
+        state.submitError = '';
+        updateSubmitBadgeUI();
+        try {
+          const resp = await fetch(APP_CONFIG.APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'submit', submission: sub })
+          });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          if (data && data.ok) {
+            state.submittedRemote = true;
+            state.submitError = '';
+          } else {
+            throw new Error((data && data.error) || 'Помилка сервера');
+          }
+        } catch (err) {
+          state.submittedRemote = false;
+          state.submitError = String(err && err.message ? err.message : err);
+        }
+        saveState();
+        updateSubmitBadgeUI();
+      }
+
+      function buildBackupTextForStudent() {
+        const sub = buildSubmissionPayload();
+        return [
+          '=== ЗДАНА РОБОТА (7 КЛАС НУШ · АЛГОРИТМИ ТА ПРОГРАМИ) ===',
+          'ID: ' + sub.id,
+          'Учень: ' + sub.studentName,
+          'Клас: ' + sub.studentClass,
+          'Варіант: ' + sub.variant,
+          'Витрачений час: ' + formatTime(sub.elapsedSeconds) + ' з 45:00',
+          'Перемикань вкладок: ' + sub.tabSwitches,
+          'Вставок тексту в пояснення: ' + sub.pasteEvents,
+          'Трек ГР 2: ' + sub.trackLabel,
+          'Код перевірки: ' + sub.verifyCode,
+          '',
+          '--- ВІДКРИТІ ВІДПОВІДІ ТА КОД ---',
+          '[ГР 1 · return vs print]: ' + sub.answers.gr1Open,
+          '[ГР 2 · Код]:\n' + sub.answers.gr2Code,
+          '[ГР 2 · Команди Canvas]:\n' + sub.answers.gr2Draw,
+          '[ГР 3 · Алгоритм IDLE]:\n' + sub.answers.gr3Algo,
+          '[ГР 3 · Пояснення IDLE]: ' + sub.answers.gr3Open,
+          '[ГР 4 · Кейс 1]: ' + sub.answers.gr4C1,
+          '[ГР 4 · Кейс 2]: ' + sub.answers.gr4C2,
+          '[ГР 4 · Кейс 3]: ' + sub.answers.gr4C3
+        ].join('\n');
+      }
+
+      function finishTest(autoByTimer) {
+        state.finished = true;
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        const sub = buildSubmissionPayload();
+        upsertLocalSubmission(sub);
+        saveState();
+
+        document.getElementById('screen-start').classList.add('hidden');
+        document.getElementById('screen-test').classList.add('hidden');
+        document.getElementById('screen-teacher').classList.add('hidden');
+        document.getElementById('screen-report').classList.remove('hidden');
+
+        renderStudentConfirmation();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        playTone(660, 120, 'sine');
+
+        if (autoByTimer) {
+          showToast('Час (45 хвилин) вийшов — роботу автоматично завершено');
+        }
+        if (APP_CONFIG.APPS_SCRIPT_URL && !state.submittedRemote) {
+          submitToGoogle(sub);
+        }
+      }
+
+      function requestFinish() {
+        openModal(
+          'Завершити підсумкову роботу?',
+          'Після завершення редагування відповідей буде заблоковано, а робота буде передана вчителю на перевірку.',
+          'Завершити і здати',
+          true,
+          () => finishTest(false)
+        );
+      }
+
+      document.getElementById('btn-finish-top').addEventListener('click', requestFinish);
+      document.getElementById('btn-finish-bottom').addEventListener('click', requestFinish);
+
+      document.getElementById('btn-retry-submit').addEventListener('click', () => {
+        const sub = buildSubmissionPayload();
+        submitToGoogle(sub);
+      });
+
+      document.getElementById('btn-download-txt').addEventListener('click', () => {
+        const text = buildBackupTextForStudent();
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const safeName = (state.studentName || 'zvit').replace(/[^a-zA-Zа-яА-ЯіїєґІЇЄҐ0-9_-]+/g, '_');
+        a.href = url;
+        a.download = 'Robota_7klas_' + safeName + '.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Резервний файл (.txt) завантажено');
+      });
+
+      document.getElementById('btn-restart-app').addEventListener('click', () => {
+        requestTeacherPin(
+          'Скидання спроби (тільки для вчителя)',
+          'Введіть PIN-код вчителя, щоб дозволити нову спробу на цьому пристрої.',
+          () => {
+            localStorage.removeItem(STORAGE_KEY);
+            state = createInitialState();
+            activeMatchPick = { gr1: null, gr3: null };
+            if (timerId) clearInterval(timerId);
+            document.getElementById('screen-report').classList.add('hidden');
+            document.getElementById('screen-test').classList.add('hidden');
+            document.getElementById('screen-teacher').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+            hydrateRegistration();
+            showToast('Нову спробу активовано');
+          }
+        );
+      });
+
+      // --- TEACHER DASHBOARD ---
+      function openTeacherDashboard() {
+        document.getElementById('screen-start').classList.add('hidden');
+        document.getElementById('screen-test').classList.add('hidden');
+        document.getElementById('screen-report').classList.add('hidden');
+        document.getElementById('screen-teacher').classList.remove('hidden');
+
+        const modeBadge = document.getElementById('teacher-mode-badge');
+        modeBadge.textContent = APP_CONFIG.APPS_SCRIPT_URL ? 'Режим: Google Таблиця' : 'Режим: Локальний браузер';
+        modeBadge.className = 'badge ' + (APP_CONFIG.APPS_SCRIPT_URL ? 'badge-success' : 'badge-neutral');
+
+        selectedSubmissionId = null;
+        document.getElementById('teacher-detail-card').classList.add('hidden');
+        document.getElementById('teacher-list-card').classList.remove('hidden');
+        loadTeacherSubmissions();
+      }
+
+      document.getElementById('btn-teacher-login-start').addEventListener('click', () => {
+        requestTeacherPin('Вхід у Кабінет вчителя', 'Введіть PIN-код вчителя для перегляду зданих робіт.', openTeacherDashboard);
+      });
+
+      document.getElementById('btn-teacher-login-report').addEventListener('click', () => {
+        requestTeacherPin('Вхід у Кабінет вчителя', 'Введіть PIN-код вчителя для перегляду зданих робіт.', openTeacherDashboard);
+      });
+
+      document.getElementById('btn-teacher-exit').addEventListener('click', () => {
+        document.getElementById('screen-teacher').classList.add('hidden');
+        if (state.finished) {
+          document.getElementById('screen-report').classList.remove('hidden');
+        } else {
+          document.getElementById('screen-start').classList.remove('hidden');
+          hydrateRegistration();
+        }
+      });
+
+      async function loadTeacherSubmissions() {
+        const tbody = document.getElementById('teacher-list-body');
+        tbody.innerHTML = '<tr><td colspan="9" class="muted">Завантаження робіт...</td></tr>';
+
+        let list = loadLocalSubmissions();
+        if (APP_CONFIG.APPS_SCRIPT_URL) {
+          try {
+            const url = APP_CONFIG.APPS_SCRIPT_URL +
+              (APP_CONFIG.APPS_SCRIPT_URL.includes('?') ? '&' : '?') +
+              'action=list&pin=' + encodeURIComponent(teacherSessionPin);
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const data = await resp.json();
+            if (data && data.ok && Array.isArray(data.submissions)) {
+              list = data.submissions;
+              saveLocalSubmissions(list);
+            } else if (data && data.error) {
+              showToast('Помилка Google Таблиці: ' + data.error);
+            }
+          } catch (err) {
+            showToast('Не вдалося завантажити з Google Таблиці — показано локальні дані');
+          }
+        }
+
+        teacherSubmissions = list;
+        populateClassFilter();
+        renderTeacherTable();
+      }
+
+      function populateClassFilter() {
+        const sel = document.getElementById('teacher-filter-class');
+        const prev = sel.value;
+        const classes = Array.from(new Set(teacherSubmissions.map((s) => s.studentClass).filter(Boolean))).sort();
+        sel.innerHTML = '<option value="">Усі класи</option>';
+        classes.forEach((cls) => {
+          const o = document.createElement('option');
+          o.value = cls;
+          o.textContent = cls;
+          sel.appendChild(o);
+        });
+        sel.value = classes.includes(prev) ? prev : '';
+      }
+
+      function getFilteredSubmissions() {
+        const clsFilter = document.getElementById('teacher-filter-class').value;
+        const search = document.getElementById('teacher-search').value.trim().toLowerCase();
+        return teacherSubmissions.filter((s) => {
+          if (clsFilter && s.studentClass !== clsFilter) return false;
+          if (search && !(s.studentName || '').toLowerCase().includes(search)) return false;
+          return true;
+        });
+      }
+
+      function formatGrCell(autoVal, manualVal, totalVal) {
+        const mStr = manualVal === null || manualVal === undefined || manualVal === '' ? '?' : String(manualVal);
+        return escapeHtml(autoVal) + ' + ' + escapeHtml(mStr) + ' = <strong>' + escapeHtml(totalVal) + '</strong>';
+      }
+
+      function renderTeacherTable() {
+        const filtered = getFilteredSubmissions();
+        document.getElementById('teacher-count-label').textContent = 'Робіт: ' + filtered.length;
+        const tbody = document.getElementById('teacher-list-body');
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="9" class="muted">Зданих робіт поки немає.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((s) => {
+          const dt = s.submittedAt ? new Date(s.submittedAt).toLocaleString('uk-UA', {
+            day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+          }) : '—';
+          const isChecked = s.status === 'Перевірено';
+          const acText = (s.tabSwitches || 0) + ' вих. / ' + (s.pasteEvents || 0) + ' вст.';
+
+          return (
+            '<tr>' +
+              '<td>' + escapeHtml(dt) + '</td>' +
+              '<td><strong>' + escapeHtml(s.studentName) + '</strong><br><span class="muted" style="font-size:0.82rem;">' + escapeHtml(s.studentClass) + '</span></td>' +
+              '<td>' + escapeHtml(acText) + '</td>' +
+              '<td>' + formatGrCell(s.auto.gr1, s.manual.gr1, s.totals.gr1) + '</td>' +
+              '<td>' + formatGrCell(s.auto.gr2, s.manual.gr2, s.totals.gr2) + '</td>' +
+              '<td>' + formatGrCell(s.auto.gr3, s.manual.gr3, s.totals.gr3) + '</td>' +
+              '<td>' + formatGrCell(s.auto.gr4, s.manual.gr4, s.totals.gr4) + '</td>' +
+              '<td><span class="badge ' + (isChecked ? 'badge-success' : 'badge-warning') + '">' + escapeHtml(s.status || 'Очікує') + '</span></td>' +
+              '<td><button type="button" class="btn btn-primary btn-sm" data-review-id="' + escapeHtml(s.id) + '">Перевірити</button></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        tbody.querySelectorAll('[data-review-id]').forEach((btn) => {
+          btn.addEventListener('click', () => openTeacherDetail(btn.dataset.reviewId));
+        });
+      }
+
+      document.getElementById('teacher-filter-class').addEventListener('change', renderTeacherTable);
+      document.getElementById('teacher-search').addEventListener('input', renderTeacherTable);
+      document.getElementById('btn-teacher-refresh').addEventListener('click', loadTeacherSubmissions);
+
+      function openTeacherDetail(subId) {
+        const sub = teacherSubmissions.find((s) => s.id === subId);
+        if (!sub) return;
+        selectedSubmissionId = subId;
+
+        document.getElementById('teacher-list-card').classList.add('hidden');
+        document.getElementById('teacher-detail-card').classList.remove('hidden');
+
+        document.getElementById('td-student-title').textContent = sub.studentName + ' (' + sub.studentClass + ')';
+        document.getElementById('td-student-subtitle').textContent =
+          'Варіант: ' + sub.variant + ' · Код перевірки: ' + sub.verifyCode;
+
+        const metaItems = [
+          { label: 'Витрачений час', value: formatTime(sub.elapsedSeconds || 0) + ' з 45:00' },
+          { label: 'Перемикань вкладок / вставок', value: (sub.tabSwitches || 0) + ' / ' + (sub.pasteEvents || 0) },
+          { label: 'Обраний трек (ГР 2)', value: sub.trackLabel || '—' },
+          { label: 'Статус', value: sub.status || 'Очікує' }
+        ];
+        document.getElementById('td-meta-grid').innerHTML = metaItems.map((m) => (
+          '<div class="answer-review-item" style="margin:0;">' +
+            '<div class="muted" style="font-size:0.82rem;">' + escapeHtml(m.label) + '</div>' +
+            '<div style="font-weight:700; margin-top:2px;">' + escapeHtml(m.value) + '</div>' +
+          '</div>'
+        )).join('');
+
+        const ans = sub.answers || {};
+        const openItems = [
+          { title: 'ГР 1 · Заміна return на print у calc(x)', text: ans.gr1Open || '—', mono: false },
+          { title: 'ГР 2 · Код Python учня', text: ans.gr2Code || '—', mono: true },
+          { title: 'ГР 2 (Трек Б2) · Команди малювання Canvas', text: ans.gr2Draw || '—', mono: true },
+          { title: 'ГР 3 · Зібраний алгоритм IDLE + пояснення', text: 'Алгоритм:\n' + (ans.gr3Algo || '—') + '\n\nПояснення:\n' + (ans.gr3Open || '—'), mono: false },
+          { title: 'ГР 4 · Кейс 1 (Чужий файл super_game.py)', text: ans.gr4C1 || '—', mono: false },
+          { title: 'ГР 4 · Кейс 2 (Ділення на 0 та введення тексту)', text: ans.gr4C2 || '—', mono: false },
+          { title: 'ГР 4 · Кейс 3 (Код від чат-бота та доброчесність)', text: ans.gr4C3 || '—', mono: false }
+        ];
+        document.getElementById('td-answers-box').innerHTML = openItems.map((it) => (
+          '<div class="answer-review-item">' +
+            '<strong>' + escapeHtml(it.title) + '</strong>' +
+            '<pre class="answer-review-pre' + (it.mono ? ' mono' : '') + '">' + escapeHtml(it.text) + '</pre>' +
+          '</div>'
+        )).join('');
+
+        const grMeta = [
+          { key: 'gr1', label: 'ГР 1 (інформація, моделі)' },
+          { key: 'gr2', label: 'ГР 2 (інформаційний продукт)' },
+          { key: 'gr3', label: 'ГР 3 (цифрове середовище)' },
+          { key: 'gr4', label: 'ГР 4 (безпека та доброчесність)' }
+        ];
+
+        const gradeGrid = document.getElementById('td-grade-grid');
+        gradeGrid.innerHTML = grMeta.map((g) => {
+          const autoVal = Number(sub.auto[g.key]) || 0;
+          const manMax = Number(sub.manualMax[g.key]) || 0;
+          const curMan = sub.manual[g.key] !== null && sub.manual[g.key] !== undefined ? sub.manual[g.key] : '';
+          const totalVal = autoVal + (curMan === '' ? 0 : Number(curMan));
+          return (
+            '<div class="grade-box">' +
+              '<strong>' + escapeHtml(g.label) + '</strong>' +
+              '<div class="muted" style="font-size:0.84rem; margin:4px 0 8px;">Автобал: <strong>' + escapeHtml(autoVal) + '</strong> · Ручний максимум: ' + escapeHtml(manMax) + ' б.</div>' +
+              '<label class="field-label" for="td-man-' + g.key + '" style="font-size:0.86rem;">Ручний бал (0–' + escapeHtml(manMax) + ')</label>' +
+              '<input type="number" id="td-man-' + g.key + '" min="0" max="' + escapeHtml(manMax) + '" step="0.5" value="' + escapeHtml(curMan) + '" placeholder="0">' +
+              '<div style="margin-top:8px; font-size:0.88rem;" id="td-total-' + g.key + '">Підсумок: <strong>' + escapeHtml(totalVal) + '</strong> б. · ' + escapeHtml(getNusLevelShort(totalVal)) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        grMeta.forEach((g) => {
+          const inp = document.getElementById('td-man-' + g.key);
+          inp.addEventListener('input', () => {
+            const autoVal = Number(sub.auto[g.key]) || 0;
+            const manMax = Number(sub.manualMax[g.key]) || 0;
+            let val = inp.value === '' ? 0 : Number(inp.value);
+            if (!Number.isFinite(val)) val = 0;
+            val = Math.max(0, Math.min(manMax, val));
+            const totalVal = autoVal + val;
+            document.getElementById('td-total-' + g.key).innerHTML =
+              'Підсумок: <strong>' + escapeHtml(totalVal) + '</strong> б. · ' + escapeHtml(getNusLevelShort(totalVal));
+          });
+        });
+
+        document.getElementById('td-comment').value = sub.comment || '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('btn-td-back').addEventListener('click', () => {
+        selectedSubmissionId = null;
+        document.getElementById('teacher-detail-card').classList.add('hidden');
+        document.getElementById('teacher-list-card').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-td-print').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('btn-save-grades').addEventListener('click', async () => {
+        const sub = teacherSubmissions.find((s) => s.id === selectedSubmissionId);
+        if (!sub) return;
+
+        const manual = {};
+        const totals = {};
+        ['gr1', 'gr2', 'gr3', 'gr4'].forEach((k) => {
+          const raw = document.getElementById('td-man-' + k).value;
+          const manMax = Number(sub.manualMax[k]) || 0;
+          let val = raw === '' ? 0 : Number(raw);
+          if (!Number.isFinite(val)) val = 0;
+          val = Math.max(0, Math.min(manMax, val));
+          manual[k] = val;
+          totals[k] = (Number(sub.auto[k]) || 0) + val;
+        });
+
+        const comment = document.getElementById('td-comment').value.trim();
+        sub.manual = manual;
+        sub.totals = totals;
+        sub.comment = comment;
+        sub.status = 'Перевірено';
+
+        upsertLocalSubmission(sub);
+        renderTeacherTable();
+
+        if (APP_CONFIG.APPS_SCRIPT_URL) {
+          try {
+            const resp = await fetch(APP_CONFIG.APPS_SCRIPT_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'grade',
+                pin: teacherSessionPin,
+                id: sub.id,
+                manual: manual,
+                totals: totals,
+                comment: comment
+              })
+            });
+            const data = await resp.json();
+            if (!resp.ok || !data.ok) {
+              throw new Error((data && data.error) || 'Помилка збереження');
+            }
+            showToast('Оцінки збережено в Google Таблицю');
+          } catch (err) {
+            showToast('Збережено локально (помилка синхронізації з Google Таблицею)');
+          }
+        } else {
+          showToast('Оцінки збережено локально');
+        }
+      });
+
+      document.getElementById('btn-teacher-csv').addEventListener('click', () => {
+        const rows = getFilteredSubmissions();
+        if (rows.length === 0) {
+          showToast('Немає робіт для експорту');
+          return;
+        }
+        const escCsv = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const header = [
+          'Час здачі', 'Учень', 'Клас', 'Варіант', 'Час (сек)', 'Виходи', 'Вставки',
+          'Трек ГР2', 'ГР1 підсумок', 'ГР2 підсумок', 'ГР3 підсумок', 'ГР4 підсумок',
+          'Статус', 'Коментар', 'Код перевірки'
+        ];
+        const lines = [header.map(escCsv).join(';')];
+        rows.forEach((s) => {
+          lines.push([
+            s.submittedAt, s.studentName, s.studentClass, s.variant, s.elapsedSeconds,
+            s.tabSwitches, s.pasteEvents, s.trackLabel,
+            s.totals.gr1, s.totals.gr2, s.totals.gr3, s.totals.gr4,
+            s.status, s.comment, s.verifyCode
+          ].map(escCsv).join(';'));
+        });
+
+        const csvContent = '\uFEFF' + lines.join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Rezultaty_7klas.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      // --- Screen Entry & Initialization ---
+      function hydrateRegistration() {
+        regName.value = state.studentName;
+        regClass.value = state.studentClass;
+        regCustomClass.value = state.customClass;
+        regCustomWrap.classList.toggle('hidden', state.studentClass !== 'Інший');
+        regAccessWrap.classList.toggle('hidden', !APP_CONFIG.REQUIRE_ACCESS_CODE);
+        regBjd.checked = state.bjdAccepted;
+        validateStart();
+      }
+
+      function enterTestScreen() {
+        document.getElementById('screen-start').classList.add('hidden');
+        document.getElementById('screen-report').classList.add('hidden');
+        document.getElementById('screen-teacher').classList.add('hidden');
+        document.getElementById('screen-test').classList.remove('hidden');
+
+        renderSoundBtn();
+        updateTopStudentMeta();
+        renderGr1();
+        renderGr2();
+        renderGr3();
+        renderGr4();
+        updateProgress();
+        switchTab(state.activeTab || 'gr1');
+        startTimer();
+      }
+
+      if (state.finished) {
+        finishTest(false);
+      } else if (state.started) {
+        enterTestScreen();
+      } else {
+        hydrateRegistration();
+      }
+    })();
+  </script>
+</body>
+</html>
