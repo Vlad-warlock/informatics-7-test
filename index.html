@@ -1472,7 +1472,7 @@
         <div class="hero-header">
           <span class="badge badge-primary">7 клас НУШ · Інформатика · Дистанційно / Очно</span>
           <h1 style="margin-top: 8px;">Підсумкова робота з розділу «Алгоритми та програми»</h1>
-          <p class="muted">Python, IDLE, модуль <code class="inline-code">tkinter</code> · Тривалість: 45 хвилин · 4 групи результатів (ГР 1–ГР 4, по 12 балів)</p>
+          <p class="muted">Python, IDLE, модуль <code class="inline-code">tkinter</code> · Тривалість: 120 хвилин · 4 групи результатів (ГР 1–ГР 4, по 12 балів)</p>
         </div>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-teacher-login-start">Вхід для вчителя</button>
       </div>
@@ -1537,7 +1537,7 @@
           </div>
           <div class="topbar-actions">
             <button type="button" class="btn btn-secondary btn-icon" id="btn-sound-toggle" title="Увімкнути або вимкнути звуки інтерфейсу" aria-label="Перемкнути звук">🔊</button>
-            <div class="timer-pill" id="timer-display" aria-live="polite">45:00</div>
+            <div class="timer-pill" id="timer-display" aria-live="polite">120:00</div>
             <button type="button" class="btn btn-danger btn-sm" id="btn-finish-top">Завершити</button>
           </div>
         </div>
@@ -2050,9 +2050,9 @@
         return (h >>> 0).toString(16).padStart(8, '0');
       }
 
-      const STORAGE_KEY = 'nus7_algo_test_v4';
+      const STORAGE_KEY = 'nus7_algo_test_v5';
       const LOCAL_SUBMISSIONS_KEY = 'nus7_local_submissions_v1';
-      const TOTAL_SECONDS = 45 * 60;
+      const TOTAL_SECONDS = 120 * 60;
 
       const DEFAULT_TRACK_B_CODE = [
         'from tkinter import *',
@@ -3921,7 +3921,7 @@
         const metaItems = [
           { label: 'Учень / учениця', value: sub.studentName },
           { label: 'Клас', value: sub.studentClass },
-          { label: 'Витрачений час', value: formatTime(sub.elapsedSeconds) + ' з 45:00' },
+          { label: 'Витрачений час', value: formatTime(sub.elapsedSeconds) + ' з 120:00' },
           { label: 'Обраний трек (ГР 2)', value: sub.trackLabel },
           { label: 'Варіант та код квитанції', value: sub.variant + ' · ' + sub.verifyCode }
         ];
@@ -3996,7 +3996,7 @@
           'Учень: ' + sub.studentName,
           'Клас: ' + sub.studentClass,
           'Варіант: ' + sub.variant,
-          'Витрачений час: ' + formatTime(sub.elapsedSeconds) + ' з 45:00',
+          'Витрачений час: ' + formatTime(sub.elapsedSeconds) + ' з 120:00',
           'Перемикань вкладок: ' + sub.tabSwitches,
           'Вставок тексту в пояснення: ' + sub.pasteEvents,
           'Трек ГР 2: ' + sub.trackLabel,
@@ -4034,7 +4034,7 @@
         playTone(660, 120, 'sine');
 
         if (autoByTimer) {
-          showToast('Час (45 хвилин) вийшов — роботу автоматично завершено');
+          showToast('Час (120 хвилин) вийшов — роботу автоматично завершено');
         }
         if (APP_CONFIG.APPS_SCRIPT_URL && !state.submittedRemote) {
           submitToGoogle(sub);
@@ -4229,7 +4229,7 @@
 
       function renderTeacherDetailMeta(sub) {
         const metaItems = [
-          { label: 'Витрачений час', value: formatTime(sub.elapsedSeconds || 0) + ' з 45:00' },
+          { label: 'Витрачений час', value: formatTime(sub.elapsedSeconds || 0) + ' з 120:00' },
           { label: 'Перемикань вкладок / вставок', value: (sub.tabSwitches || 0) + ' / ' + (sub.pasteEvents || 0) },
           { label: 'Обраний трек (ГР 2)', value: sub.trackLabel || '—' },
           { label: 'Статус', value: sub.status || 'Очікує' }
